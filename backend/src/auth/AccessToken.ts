@@ -62,7 +62,7 @@ function serialize(value: string, secure: boolean, clear: boolean): string {
     `${COOKIE_NAME}=${value}`,
     'HttpOnly',
     'Path=/',
-    secure ? 'SameSite=None' : 'SameSite=Lax',
+    'SameSite=Lax',
   ];
   if (secure) parts.push('Secure');
   if (clear) parts.push('Max-Age=0');

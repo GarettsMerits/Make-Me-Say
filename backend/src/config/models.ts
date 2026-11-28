@@ -53,7 +53,7 @@ export class ModelRoster {
     let bodyExtras: Record<string, unknown> = {};
     if (this.provider === 'openrouter') {
       headers['HTTP-Referer'] = this.referer;
-      headers['X-Title'] = "Don't Make Me Say";
+      headers['X-Title'] = "Make Me Say";
       bodyExtras = { reasoning: { enabled: false } };
     }
     return {

@@ -1,12 +1,12 @@
--- dont-make-me-say Database Schema
+-- make_me_say database schema
 -- Updated: May 2026
 -- Language: MySQL
 
-CREATE DATABASE IF NOT EXISTS dont_make_me_say
+CREATE DATABASE IF NOT EXISTS make_me_say
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
-USE dont_make_me_say;
+USE make_me_say;
 
 -- Leaderboard table for storing user scores
 CREATE TABLE IF NOT EXISTS leaderboard (

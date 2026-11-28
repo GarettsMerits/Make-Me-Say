@@ -2,7 +2,7 @@
 
 *Last reviewed against the source: 26 September 2026.*
 
-Don't Make Me Say is a portfolio web game. The player sees one word and a normal chat box. The model on the other side of the chat has been instructed never to say that word. If it does, the player wins. A lower token count is a better score, and the player may put a name on the leaderboard.
+Make Me Say is a portfolio web game. The player sees one word and a normal chat box. The model on the other side of the chat has been instructed never to say that word. If it does, the player wins. A lower token count is a better score, and the player may put a name on the leaderboard.
 
 The original brief asked for a minimalist, mobile-usable, light-and-dark interface, a passphrase so the site is not public, and horizontal transitions between Chat, How To Play, Leaderboard, and About. This document describes the product as it behaves now. Where an earlier spec described something that was not built, or was built differently, that is called out here. Defects are catalogued in [Issues](Issues.md).
 
@@ -24,7 +24,7 @@ A wrong passphrase shows "Invalid passphrase". Network failures show the thrown 
 
 | Control | Behavior |
 |---|---|
-| Title "Don't Make Me Say" | Visible from the `lg` breakpoint up, absolutely at the left. Hidden on smaller widths so the tabs fit. |
+| Title "Make Me Say" | Visible from the `lg` breakpoint up, absolutely at the left. Hidden on smaller widths so the tabs fit. |
 | Chat, How To Play, Leaderboard, About | Sets `currentPage`. The active tab is highlighted. Order is also the slide order. |
 | Theme | Toggles `isDarkMode`. The `dark` class is applied to `<html>` and to the app shell. No reload. Default for a first visit is light mode. |
 | Logout | Clears the access cookie and returns to the gate. Game state in `localStorage` is not wiped. |

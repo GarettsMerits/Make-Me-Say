@@ -1,4 +1,4 @@
-# Don't Make Me Say
+# Make Me Say
 
 A game in which a player tries to make a model say a target word.
 

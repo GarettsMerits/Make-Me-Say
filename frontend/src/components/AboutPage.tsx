@@ -1,7 +1,7 @@
 /**
  * About page component that displays project information, tech stack details,
  * feature overview, and gameplay instructions. Provides context about the
- * "Don't Make Me Say" game and its implementation.
+ * "Make Me Say" game and its implementation.
  */
 import React from 'react';
 
@@ -13,7 +13,7 @@ const AboutPage: React.FC = () => {
         <div className="card">
           
           <h2 className="app-heading mb-4">
-            ℹ️ About Don't Make Me Say
+            ℹ️ About Make Me Say
           </h2>
           
           <div className="space-y-6 app-body">

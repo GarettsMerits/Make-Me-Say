@@ -30,7 +30,10 @@ describe('AccessToken', () => {
 
   it('marks a cleared cookie as expired', () => {
     assert.match(AccessToken.clearCookie(false), /Max-Age=0/);
-    assert.match(AccessToken.setCookie(passphrase, true), /Secure/);
+    const secureCookie = AccessToken.setCookie(passphrase, true);
+    assert.match(secureCookie, /Secure/);
+    assert.match(secureCookie, /SameSite=Lax/);
+    assert.doesNotMatch(secureCookie, /SameSite=None/);
     assert.doesNotMatch(AccessToken.setCookie(passphrase, false), /Secure/);
   });
 });

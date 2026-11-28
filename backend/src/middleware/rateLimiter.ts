@@ -11,6 +11,7 @@
  */
 import type { Request, Response, NextFunction } from 'express';
 import { RateLimiterMemory } from 'rate-limiter-flexible';
+import { reportedVisitorAddress } from '../http/VisitorAddress.js';
 
 const authLimiter    = new RateLimiterMemory({ points: 10,   duration: 60   });
 const generalLimiter = new RateLimiterMemory({ points: 100,  duration: 60   });
@@ -25,7 +26,7 @@ export async function rateLimitMiddleware(
   res: Response,
   next: NextFunction,
 ): Promise<void> {
-  const key = req.ip ?? 'unknown';
+  const key = reportedVisitorAddress(req.get('cf-connecting-ip'), req.socket.remoteAddress ?? '');
   const limiter = req.method === 'POST' && req.path === '/api/target-word/reroll'
     ? rerollLimiter
     : req.method === 'POST' && req.path === '/api/auth/verify'

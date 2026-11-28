@@ -2,7 +2,7 @@
 
 *Last reviewed against the source: 26 September 2026.*
 
-Don't Make Me Say is two Node processes and a MySQL database. The browser never calls DeepSeek. The browser never supplies the secret word after the session exists.
+Make Me Say is two Node processes and a MySQL database. The browser never calls DeepSeek. The browser never supplies the secret word after the session exists.
 
 ```
 Browser (React, :3000)
@@ -38,7 +38,7 @@ Express (:3001)
 | `PASSPHRASE_NAME` | `Adam` (read in the passphrase module, not in `ENV`) |
 | `ENABLE_CHEAT_MODE` | off, unless the string is exactly `true` |
 | `CHEAT_TRIGGER` | `philliburton` |
-| `DB_HOST` / `PORT` / `USER` / `NAME` | `localhost` / `3306` / `root` / `dont_make_me_say` |
+| `DB_HOST` / `PORT` / `USER` / `NAME` | `localhost` / `3306` / `root` / `make_me_say` |
 | `DB_PASSWORD` | empty string if unset. Not validated at startup |
 
 `config/env.ts` loads dotenv and builds a `ModelRoster`. If `OPENROUTER_API_KEY` is set, chat goes to OpenRouter and each difficulty has its own model slug. Otherwise the direct DeepSeek key is used and every difficulty uses `deepseek-chat` unless `LLM_MODEL_*` overrides it. Timeouts (30s standard, 60s stream) live in `config/llm.ts`. The chat orchestrator overrides temperature to 0.7 for a normal turn and 0.9 for the loss turn, and caps the loss turn at 300 tokens. OpenRouter requests set `reasoning.enabled` to false.
@@ -51,11 +51,11 @@ On startup the server reads `database/schema.mysql`, splits on semicolons, skips
 
 ## HTTP API
 
-Protected routes read the `dmms_access` cookie. The value is an HMAC of the current passphrase (`dont-make-me-say-access-v1`), compared in constant time. The month name is always English (`en-US`). A production process sets `SameSite=None; Secure`. Development sets `SameSite=Lax`. The cookie is HttpOnly.
+Protected routes read the `dmms_access` cookie. The value is an HMAC of the current passphrase (`dont-make-me-say-access-v1`), compared in constant time. The month name is always English (`en-US`). The cookie is HttpOnly. A production process adds `Secure`. Both production and development set `SameSite=Lax`, because the site and the API are the same origin when the install is hosted.
 
 `POST /api/auth/verify` is public. A match sets the cookie. `GET /api/auth/me` reports whether the cookie is still valid. `POST /api/auth/logout` clears it. The raw passphrase is not accepted on later requests.
 
-Rate limiting runs before routing, in memory, keyed by `req.ip` (the socket address unless `TRUST_PROXY` is set):
+Rate limiting runs before routing, in memory, keyed by the address in `CF-Connecting-IP` when that header is an address, and otherwise by the socket address. `X-Forwarded-For` is not used:
 
 - `POST /api/auth/verify`: 10 requests per 60 seconds.
 - `POST /api/target-word/reroll`: 1 000 requests per hour.

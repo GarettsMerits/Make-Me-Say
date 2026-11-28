@@ -14,7 +14,7 @@ describe('ModelRoster', () => {
     assert.equal(roster.modelFor('nightmare'), OPENROUTER_MODELS.nightmare);
     const call = roster.callFor('hard');
     assert.equal(call.baseUrl, 'https://openrouter.ai/api/v1');
-    assert.equal(call.headers['X-Title'], "Don't Make Me Say");
+    assert.equal(call.headers['X-Title'], "Make Me Say");
     assert.deepEqual(call.bodyExtras, { reasoning: { enabled: false } });
   });
 

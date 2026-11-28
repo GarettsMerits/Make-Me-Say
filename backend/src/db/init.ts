@@ -7,6 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import pool from './connection.js';
 import { SqlScript } from './SqlScript.js';
+import { seedWordsIfEmpty, wordsDirectory } from './wordList.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,6 +48,15 @@ export async function initializeDatabase(): Promise<void> {
       }
     }
     
+    const wordsDir = wordsDirectory();
+    await seedWordsIfEmpty(pool, async (difficulty) => {
+      try {
+        return await fs.readFile(path.join(wordsDir, `${difficulty}.csv`), 'utf-8');
+      } catch {
+        return undefined;
+      }
+    });
+
     console.log('✅ Database initialized successfully');
   } catch (error: any) {
     console.error('❌ Database initialization failed:', error.message);

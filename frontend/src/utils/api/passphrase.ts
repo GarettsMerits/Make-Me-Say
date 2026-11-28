@@ -6,12 +6,12 @@
  */
 import { apiClient } from './client';
 
-export async function verifyPassphrase(passphrase: string): Promise<void> {
+export async function verifyPassphrase(passphrase: string, turnstileToken = ''): Promise<void> {
   const response = await window.fetch(`${apiClient.baseUrl}/api/auth/verify`, {
     method: 'POST',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ passphrase }),
+    body: JSON.stringify({ passphrase, turnstileToken }),
   });
 
   const data = await response.json();

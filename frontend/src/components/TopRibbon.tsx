@@ -67,7 +67,7 @@ const TopRibbon: React.FC<TopRibbonProps> = ({ onLogout }) => {
             {/* Positioned absolutely in left corner */}
             <div className="hidden lg:flex items-center absolute left-0">
               <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
-                Don't Make Me Say
+                Make Me Say
               </h1>
             </div>
 

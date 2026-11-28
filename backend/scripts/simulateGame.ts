@@ -21,7 +21,7 @@ dotenv.config({ path: path.join(scriptDir, '../.env') });
 
 const TARGET = 'banana';
 const scratch = `dmms_sim_${Date.now()}`;
-const configuredName = process.env.DB_NAME || 'dont_make_me_say';
+const configuredName = process.env.DB_NAME || 'make_me_say';
 
 if (!/^dmms_sim_\d+$/.test(scratch) || scratch === configuredName) {
   throw new Error(`Refusing to use database ${scratch}`);

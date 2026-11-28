@@ -1,6 +1,6 @@
 # Frontend
 
-React 19 single-page app for Don't Make Me Say, created with Create React App (`react-scripts` 5).
+React 19 single-page app for Make Me Say, created with Create React App (`react-scripts` 5).
 
 Product and design documentation is in the repository root: [README](../README.md) and [Documentation/](../Documentation/Overview.md).
 

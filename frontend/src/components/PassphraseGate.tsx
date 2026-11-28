@@ -15,10 +15,18 @@ interface PassphraseGateProps {
   onAuthenticated: () => void;
 }
 
+const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY ?? '';
+
+interface TurnstileApi {
+  render: (element: HTMLElement, options: { sitekey: string; callback: (token: string) => void }) => void;
+}
+
 const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
   const [input, setInput] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const turnstileHost = React.useRef<HTMLDivElement>(null);
   const { isDarkMode } = useUIStore();
 
   // Apply/remove the 'dark' class on <html> so Tailwind dark-mode utilities work
@@ -31,13 +39,34 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
     }
   }, [isDarkMode]);
 
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileHost.current) return;
+    let cancelled = false;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.onload = () => {
+      const turnstile = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+      if (cancelled || !turnstile || !turnstileHost.current) return;
+      turnstile.render(turnstileHost.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (token) => setTurnstileToken(token),
+      });
+    };
+    document.body.appendChild(script);
+    return () => {
+      cancelled = true;
+      script.remove();
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
     try {
-      await verifyPassphrase(input);
+      await verifyPassphrase(input, turnstileToken);
       onAuthenticated();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Connection error');
@@ -61,6 +90,8 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
             />
           </div>
 
+          {TURNSTILE_SITE_KEY && <div ref={turnstileHost} />}
+
           {error && (
             <div className="text-red-500 dark:text-red-400 text-sm text-center">
               {error}
@@ -69,7 +100,7 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
 
           <button
             type="submit"
-            disabled={isLoading || !input.trim()}
+            disabled={isLoading || !input.trim() || (TURNSTILE_SITE_KEY !== '' && turnstileToken === '')}
             className="w-full py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isLoading ? 'Verifying...' : 'Submit'}

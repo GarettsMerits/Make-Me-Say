@@ -1,4 +1,4 @@
-# Don't Make Me Say
+# Make Me Say
 
 A full-stack web game. A target word sits above a chat with an LLM that has been told never to say it. You win by making it say that word anyway. Score is the number of tokens in your own messages — lower is better — and a win can be posted to a per-difficulty leaderboard.
 
@@ -133,7 +133,7 @@ From the repo root, against an empty or already-created server:
 mysql -u root -p < database/schema.mysql
 ```
 
-That file creates `dont_make_me_say` and every table. Startup also runs the same file statement-by-statement (`CREATE TABLE IF NOT EXISTS`), so a database that already exists is left in place. **Existing tables are not altered** by startup. If you have an older database, read the migration warning in [Issues](Documentation/Issues.md) before trusting `database/migrate.cjs`.
+That file creates `make_me_say` and every table. Startup also runs the same file statement-by-statement (`CREATE TABLE IF NOT EXISTS`), so a database that already exists is left in place. **Existing tables are not altered** by startup. If you have an older database, read the migration warning in [Issues](Documentation/Issues.md) before trusting `database/migrate.cjs`.
 
 ### 4 — Seed words
 

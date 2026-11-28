@@ -1,6 +1,6 @@
--- Migration: apply schema changes to existing dont_make_me_say database
+-- Migration: apply schema changes to existing make_me_say database
 -- Run via: node database/migrate.cjs
-USE dont_make_me_say;
+USE make_me_say;
 
 DROP PROCEDURE IF EXISTS migrate_schema;
 

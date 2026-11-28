@@ -63,7 +63,7 @@ export const ENV = {
   enableCheatMode:  process.env.ENABLE_CHEAT_MODE === 'true',
   /**
    * Number of trusted proxy hops for `req.ip`. Unset means the socket address
-   * is used, which avoids accepting a spoofed X-Forwarded-For.
+   * is used. The rate limiter does not use this value. It reads CF-Connecting-IP.
    */
   trustProxy:       resolveTrustProxy(process.env.TRUST_PROXY),
 } as const;

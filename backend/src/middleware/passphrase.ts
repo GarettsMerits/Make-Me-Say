@@ -8,6 +8,8 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import { AccessToken } from '../auth/AccessToken.js';
+import { signIn } from '../auth/SignIn.js';
+import { cloudflareTurnstile, turnstileMode } from '../auth/Turnstile.js';
 
 export function computePassphrase(): string {
   const now   = new Date();
@@ -37,9 +39,23 @@ export function authGate(req: Request, res: Response, next: NextFunction): void 
 const router = express.Router();
 
 /** POST /api/auth/verify — exchange a passphrase for an access cookie. */
-router.post('/verify', (req: Request, res: Response) => {
+router.post('/verify', async (req: Request, res: Response) => {
+  const mode = turnstileMode(process.env.NODE_ENV, process.env.TURNSTILE_SECRET);
+  if (mode === 'unavailable') {
+    res.status(503).json({ success: false, message: 'Sign-in is not available' });
+    return;
+  }
   const candidate = typeof req.body?.passphrase === 'string' ? req.body.passphrase : '';
-  if (!AccessToken.passphraseMatches(candidate, computePassphrase())) {
+  const turnstileToken = typeof req.body?.turnstileToken === 'string' ? req.body.turnstileToken : '';
+  const secret = process.env.TURNSTILE_SECRET?.trim() ?? '';
+  const result = await signIn({
+    passphrase: candidate,
+    expected: computePassphrase(),
+    turnstileToken,
+    turnstileRequired: mode === 'check',
+    turnstileAllows: (token) => cloudflareTurnstile(secret).allows(token),
+  });
+  if (result !== 'granted') {
     res.status(401).json({ success: false, message: 'Invalid passphrase' });
     return;
   }

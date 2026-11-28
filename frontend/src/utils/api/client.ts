@@ -6,7 +6,10 @@
  * credentials: 'include' so the browser sends that cookie cross-origin.
  */
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:3001';
+/** Empty in the hosted build so the browser calls this same origin. Local dev uses the API port. */
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL === undefined
+  ? 'http://localhost:3001'
+  : process.env.REACT_APP_BACKEND_URL;
 
 class ApiClient {
   get baseUrl(): string {
