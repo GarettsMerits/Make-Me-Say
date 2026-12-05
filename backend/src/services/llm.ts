@@ -1,7 +1,7 @@
 /**
  * LLM service — public API.
  *
- * Thin entry point that wires together config, helpers, and the DeepSeek HTTP
+ * Thin entry point that wires together config, helpers, and the OpenRouter HTTP
  * client.  All cross-cutting utilities live in llm.helpers.ts; connection
  * parameters live in config/llm.ts.
  */

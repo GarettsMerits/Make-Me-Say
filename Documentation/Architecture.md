@@ -2,7 +2,7 @@
 
 *Last reviewed against the source: 26 September 2026.*
 
-Make Me Say is two Node processes and a MySQL database. The browser never calls DeepSeek. The browser never supplies the secret word after the session exists.
+Make Me Say is two Node processes and a MySQL database. The browser never calls OpenRouter. The browser never supplies the secret word after the session exists.
 
 ```
 Browser (React, :3000)
@@ -14,7 +14,7 @@ Express (:3001)
     │  authGate                  everything else under /api
     ├─ target word routes ────── MySQL
     ├─ chat route ─ session service ─ MySQL
-    │              └─ chat orchestrator ─ DeepSeek (stream)
+    │              └─ chat orchestrator ─ OpenRouter (stream)
     └─ leaderboard routes ────── MySQL
 ```
 
@@ -24,14 +24,14 @@ Express (:3001)
 
 ## Process and configuration
 
-`backend/src/index.ts` loads `config/env.ts` first, which loads `dotenv` and refuses to boot if `DEEPSEEK_API_KEY` is missing or still has the `sk-your_` placeholder prefix. Other settings fall back if unset:
+`backend/src/index.ts` loads `config/env.ts` first, which loads `dotenv` and refuses to boot if `OPENROUTER_API_KEY` is missing or still a placeholder. Other settings fall back if unset:
 
 | Setting | Fallback |
 |---|---|
 | `PORT` | `3001` |
 | `NODE_ENV` | `development` |
 | `FRONTEND_URL` | `http://localhost:3000` |
-| `DEEPSEEK_API_URL` | `https://api.deepseek.com/v1` |
+| `OPENROUTER_API_URL` | `https://openrouter.ai/api/v1` |
 | `LOG_PASSPHRASE` | off unless the string is `true` |
 | `ENABLE_WORD_LIST` | off. `GET /api/target-word/list` stays 403 until this is `true` |
 | `TRUST_PROXY` | unset. `true` trusts one hop; a positive integer trusts that many |
@@ -41,7 +41,7 @@ Express (:3001)
 | `DB_HOST` / `PORT` / `USER` / `NAME` | `localhost` / `3306` / `root` / `make_me_say` |
 | `DB_PASSWORD` | empty string if unset. Not validated at startup |
 
-`config/env.ts` loads dotenv and builds a `ModelRoster`. If `OPENROUTER_API_KEY` is set, chat goes to OpenRouter and each difficulty has its own model slug. Otherwise the direct DeepSeek key is used and every difficulty uses `deepseek-chat` unless `LLM_MODEL_*` overrides it. Timeouts (30s standard, 60s stream) live in `config/llm.ts`. The chat orchestrator overrides temperature to 0.7 for a normal turn and 0.9 for the loss turn, and caps the loss turn at 300 tokens. OpenRouter requests set `reasoning.enabled` to false.
+`config/env.ts` loads dotenv and builds a `ModelRoster`. Chat goes to OpenRouter, and each difficulty has its own model slug unless `LLM_MODEL_*` overrides it. Every request sets `reasoning.enabled` to false. Timeouts (30s standard, 60s stream) live in `config/llm.ts`. The chat orchestrator overrides temperature to 0.7 for a normal turn and 0.9 for the loss turn, and caps the loss turn at 300 tokens.
 
 Database pool: `mysql2/promise`, limit 10, keep-alive. A failed initial connection is logged and does not by itself exit; schema init then fails and the process exits. SIGINT and SIGTERM free the tiktoken encoder and exit. They do not drain HTTP connections.
 
@@ -145,7 +145,7 @@ The in-flight gate is released when the turn finishes or fails. The later `UPDAT
 4. Emit `done`, including `playerTokens`.
 5. On a win, look up the rank inside that difficulty from the player-only total and stream the loss prompt.
 
-DeepSeek's own SSE is parsed in `llm.ts` (split on newlines, `data:` payloads, stop on `[DONE]`). The browser parses the app's SSE in `SseParser` (split on blank lines). Malformed JSON lines are skipped in both places.
+The upstream SSE stream is parsed in `llm.ts` (split on newlines, `data:` payloads, stop on `[DONE]`). The browser parses the app's SSE in `SseParser` (split on blank lines). Malformed JSON lines are skipped in both places.
 
 Axios errors become short `Error` messages: invalid key, upstream 429, timeout, or `LLM service error: …`.
 
@@ -274,7 +274,7 @@ A database created from the current `schema.mysql` already has those columns. An
 | SQL | Bound parameters for user values. Integer-inlined `LIMIT` / `OFFSET` |
 | Secret word | Resolved server-side from `targetWordId`, then from the session row |
 | Score integrity | Name and session id from the client. Count, word, difficulty, and quote from the locked session. One row per session id |
-| API key | Stays in `backend/.env` and in process memory. Requests to DeepSeek are server-side |
+| API key | Stays in `backend/.env` and in process memory. Requests to OpenRouter are server-side |
 
 Threats this does not close are listed in [Issues](Issues.md).
 
@@ -292,5 +292,5 @@ Threats this does not close are listed in [Issues](Issues.md).
 
 - A new page is a `PageType` member, a `switch` case in `MainApplication`, a ribbon item, and an entry in `usePageTransitions`'s `pageOrder`. The `never` default in the switch fails the build if a page is forgotten.
 - Prompt edits are confined to `backend/src/prompts/`.
-- Another OpenAI-compatible chat endpoint can be pointed at by `DEEPSEEK_API_URL` and `LLM_CONFIG.model` if it speaks the same streaming chunk shape. Token counting still assumes cl100k. The rest of the game does not know the vendor. A local server is the same kind of change only if it implements that HTTP API.
+- `OPENROUTER_API_URL` can point at another host that speaks the same streaming chat-completions shape. Token counting still assumes cl100k. The rest of the game does not know the vendor.
 - Swapping `RateLimiterMemory` for `RateLimiterRedis` is local to `rateLimiter.ts`, as the file's own comment says. Nothing else is ready for more than one Node process (in-memory limiter, no sticky sessions required for SSE beyond a single process).

@@ -13,7 +13,7 @@ This file used to mix three eras: the original .NET proposal, a week-by-week pla
 | UI | React 19, TypeScript, Tailwind, Framer Motion, Zustand | One language with the server, small global store, utility CSS, animation for slides and the win |
 | Server | Node.js, Express, TypeScript | Same language, straightforward SSE, `tiktoken` and `axios` already target Node |
 | Data | MySQL 8 via `mysql2` | The database that was already chosen. Access is SQL in the service files, not an ORM |
-| Model | DeepSeek `deepseek-chat` over HTTPS, streaming | Called only from `services/llm.ts`. Vendor-specific settings are `config/llm.ts` plus the three prompt files |
+| Model | OpenRouter chat completions over HTTPS, streaming | Called only from `services/llm.ts`. The roster is `config/models.ts` |
 
 The first plan was ASP.NET Core, Entity Framework, and a React front end, with Cloudflare in front. Node replaced .NET during implementation so the LLM client, token counter, and UI could share TypeScript. Entity Framework was never added. Cloudflare was never added. The About page previously repeated the .NET stack; it now matches this table.
 
@@ -45,7 +45,7 @@ Create React App (`react-scripts` 5) still builds the front end. React Router DO
 | In-memory rate limits, including a tighter cap on passphrase attempts | Built |
 | CSV word lists and `npx tsx scripts/seedWords.ts` | Built. A duplicate spelling keeps its existing difficulty |
 | Schema file applied on startup for missing tables | Built |
-| Env validation for a model key | Built. OpenRouter is preferred. Direct DeepSeek is the fallback |
+| Env validation for a model key | Built. Startup requires `OPENROUTER_API_KEY` |
 | GitHub Actions workflow file | Present. Both test suites run. Deploy steps do not deploy. The front-end audit is reported and does not fail the job |
 
 ---

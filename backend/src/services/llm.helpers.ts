@@ -14,7 +14,7 @@ import type { ChatCompletionOptions } from './llm.js';
 
 // ─── Token counting ───────────────────────────────────────────────────────────
 
-// cl100k_base (exposed via gpt-4 alias) is compatible with DeepSeek models.
+// cl100k_base (exposed via the gpt-4 alias) counts the player's score.
 const encoder = encoding_for_model('gpt-4');
 
 /** Count tokens in a string, falling back to a character-ratio estimate. */

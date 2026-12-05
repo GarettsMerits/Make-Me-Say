@@ -21,11 +21,10 @@ function presentEnv(name: string): string | undefined {
 }
 
 const openRouterKey = presentEnv('OPENROUTER_API_KEY');
-const deepseekKey = presentEnv('DEEPSEEK_API_KEY');
 const simulateModel = process.env.SIMULATE_MODEL === 'true';
-if (!simulateModel && !openRouterKey && !deepseekKey) {
+if (!simulateModel && !openRouterKey) {
   console.error(
-    '\n[startup] Set OPENROUTER_API_KEY or DEEPSEEK_API_KEY in backend/.env.\n' +
+    '\n[startup] Set OPENROUTER_API_KEY in backend/.env.\n' +
     '  A placeholder value does not count.\n',
   );
   process.exit(1);
@@ -34,10 +33,8 @@ if (!simulateModel && !openRouterKey && !deepseekKey) {
 const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:3000';
 
 export const modelRoster: ModelRoster = createModelRoster({
-  openRouterKey,
-  openRouterUrl: process.env.OPENROUTER_API_URL,
-  deepseekKey,
-  deepseekUrl: process.env.DEEPSEEK_API_URL,
+  apiKey: openRouterKey ?? '',
+  baseUrl: process.env.OPENROUTER_API_URL,
   referer: frontendUrl,
   overrides: {
     easy: process.env.LLM_MODEL_EASY,

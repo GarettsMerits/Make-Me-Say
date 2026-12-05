@@ -52,7 +52,7 @@ While you type, the composer shows a local estimate of the draft. After each tur
 | Frontend | React 19, TypeScript, Tailwind CSS, Framer Motion, Zustand, React Router DOM (installed; page changes are store-driven, not URL routes) |
 | Backend | Node.js, Express 4, TypeScript (`tsx` in development, `tsc` for production) |
 | Database | MySQL 8.0 via `mysql2` connection pool |
-| LLM | OpenRouter, one model per difficulty, when `OPENROUTER_API_KEY` is set. Direct DeepSeek `deepseek-chat` is the fallback. Streaming, called only from the server. See [Model roster](Documentation/Model_Roster.md) |
+| LLM | OpenRouter, one model per difficulty. Streaming, called only from the server. See [Model roster](Documentation/Model_Roster.md) |
 | Token counting | `tiktoken` (`cl100k_base` via the gpt-4 encoding) on the server, player messages only. The browser estimates a draft locally and does not ship `tiktoken` |
 | HTTP hardening | Helmet, CORS locked to `FRONTEND_URL`, `rate-limiter-flexible` in memory (100 requests / 60 s general, 1 000 rerolls / hour) |
 
@@ -97,7 +97,7 @@ While you type, the composer shows a local estimate of the draft. After each tur
 
 - Node.js 18 or later
 - MySQL 8.0 running locally. `start-test.bat` expects the Windows service name `MySQL80`
-- An OpenRouter API key from [openrouter.ai/keys](https://openrouter.ai/keys), or a DeepSeek API key from [platform.deepseek.com](https://platform.deepseek.com/)
+- An OpenRouter API key from [openrouter.ai/keys](https://openrouter.ai/keys)
 
 ### 1 — Clone
 
@@ -116,8 +116,7 @@ cp .env.example .env
 | Variable | What to set |
 |---|---|
 | `DB_PASSWORD` | MySQL password for `DB_USER` (default user `root`) |
-| `OPENROUTER_API_KEY` | Preferred key. When it is set, each difficulty uses the roster. A value that is empty or starts with `your_` does not count |
-| `DEEPSEEK_API_KEY` | Fallback key, used only when the OpenRouter key is absent. Startup exits if both keys are missing or still placeholders |
+| `OPENROUTER_API_KEY` | Required. Each difficulty uses the roster. A value that is empty or starts with `your_` or `sk-your_` does not count. Startup exits when it is missing |
 | `PASSPHRASE_NAME` | Prefix of the monthly passphrase. Default in code is `Adam` if unset |
 | `LOG_PASSPHRASE` | `true` prints the current passphrase on startup. The default is `false` when the variable is omitted |
 | `ENABLE_CHEAT_MODE` | `false` unless you are testing wins |

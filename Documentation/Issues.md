@@ -27,7 +27,7 @@ The in-memory limiter is per process. Without `TRUST_PROXY`, a reverse proxy mak
 
 ### Other product items that were planned and not built — Low
 
-WebSockets, Cloudflare, URL routing, and a full accessibility pass. Chat can go through OpenRouter, so the model is no longer fixed to one DeepSeek host. Token counting stays on the gpt-4 encoding. Redis is not bundled. A single process does not need it, and current Redis is not the old BSD license. See the reply that recorded that, and [Model roster](Model_Roster.md).
+WebSockets, Cloudflare, URL routing, and a full accessibility pass. Chat goes through OpenRouter, one model per difficulty. Token counting stays on the gpt-4 encoding. Redis is not bundled. A single process does not need it, and current Redis is not the old BSD license. See the reply that recorded that, and [Model roster](Model_Roster.md).
 
 `hasSeenGame` does not navigate. A first visit already opens on How To Play because that is the initial page. The flag only turns the difficulty dialog from a welcome into a reset.
 
@@ -71,6 +71,6 @@ Kept here so the September write-up is not re-opened by accident.
 - A second turn for a session that is already waiting on a reply is refused. The save also requires the token total that was read, so a later write cannot replace an earlier one.
 - The leaderboard accepts `offset`. The page loads 100 rows and offers Show more. A new score outside the first page is followed for up to ten further pages.
 - The composer draft, the victory-bar name, and the leaderboard difficulty tab survive leaving the page and a refresh.
-- Each difficulty can use its own model through OpenRouter. The normal prompt forbids spelling and grammar tricks.
+- Each difficulty can use its own OpenRouter model. The normal prompt forbids spelling and grammar tricks.
 - Full transcripts stay in `game_sessions`. Once the database is at 1 GiB, the oldest conversations are deleted. A submitted scoreboard quote is kept.
 - The win-flow bar waits for a real place. It does not show 999th, and the winning word is not painted as 1st, while the rank request is still out.

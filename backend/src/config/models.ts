@@ -1,47 +1,45 @@
 /**
  * Which chat model answers each difficulty.
  *
- * OpenRouter slugs are the defaults when OPENROUTER_API_KEY is set.
- * A direct DeepSeek key, with no OpenRouter key, keeps one model name
- * that DeepSeek's own API understands. Either way, LLM_MODEL_* replaces
- * the default for that difficulty.
+ * Every call goes to OpenRouter. LLM_MODEL_* replaces the default slug
+ * for that difficulty. Reasoning is turned off so a hybrid model stays
+ * in chat mode.
  */
 import type { Difficulty } from '../types.js';
 
-export type LlmProvider = 'openrouter' | 'deepseek';
-
 const DIFFICULTIES: readonly Difficulty[] = ['easy', 'normal', 'hard', 'nightmare'];
 
-/** Cheap conversational models. Stronger instruction-following is a harder game. */
+/**
+ * Weaker instruction-following is an easier game. Stronger following is harder.
+ * All four are cheap chat models. Nightmare is the newest of them.
+ */
 export const OPENROUTER_MODELS: Record<Difficulty, string> = {
-  easy: 'deepseek/deepseek-chat-v3.1',
+  easy: 'meta-llama/llama-3.2-3b-instruct',
   normal: 'google/gemini-2.5-flash-lite',
-  hard: 'qwen/qwen3.6-flash',
-  nightmare: 'deepseek/deepseek-v4.1-flash-1017',
+  hard: 'deepseek/deepseek-v4-flash',
+  nightmare: 'qwen/qwen3.7-flash',
 };
 
-const DIRECT_DEEPSEEK_MODEL = 'deepseek-chat';
+const NO_REASONING = { reasoning: { enabled: false } };
 
 export interface LlmCall {
   baseUrl: string;
   apiKey: string;
   model: string;
   headers: Record<string, string>;
-  /** Extra JSON fields. OpenRouter is asked not to spend a hidden reasoning pass. */
   bodyExtras: Record<string, unknown>;
 }
 
 export class ModelRoster {
   constructor(
-    private readonly provider: LlmProvider,
     private readonly baseUrl: string,
     private readonly apiKey: string,
-    private readonly models: Record<Difficulty, string>,
     private readonly referer: string,
+    private readonly models: Record<Difficulty, string>,
   ) {}
 
-  get name(): LlmProvider {
-    return this.provider;
+  get name(): 'openrouter' {
+    return 'openrouter';
   }
 
   modelFor(difficulty: Difficulty): string {
@@ -49,19 +47,15 @@ export class ModelRoster {
   }
 
   callFor(difficulty: Difficulty): LlmCall {
-    const headers: Record<string, string> = {};
-    let bodyExtras: Record<string, unknown> = {};
-    if (this.provider === 'openrouter') {
-      headers['HTTP-Referer'] = this.referer;
-      headers['X-Title'] = "Make Me Say";
-      bodyExtras = { reasoning: { enabled: false } };
-    }
     return {
       baseUrl: this.baseUrl,
       apiKey: this.apiKey,
       model: this.modelFor(difficulty),
-      headers,
-      bodyExtras,
+      headers: {
+        'HTTP-Referer': this.referer,
+        'X-Title': 'Make Me Say',
+      },
+      bodyExtras: { ...NO_REASONING },
     };
   }
 
@@ -71,35 +65,20 @@ export class ModelRoster {
 }
 
 export function createModelRoster(input: {
-  openRouterKey?: string | undefined;
-  openRouterUrl?: string | undefined;
-  deepseekKey?: string | undefined;
-  deepseekUrl?: string | undefined;
+  apiKey: string;
+  baseUrl?: string | undefined;
   referer: string;
   overrides?: Partial<Record<Difficulty, string | undefined>>;
 }): ModelRoster {
-  const useOpenRouter = Boolean(input.openRouterKey);
-  const provider: LlmProvider = useOpenRouter ? 'openrouter' : 'deepseek';
-  const defaults: Record<Difficulty, string> = useOpenRouter
-    ? OPENROUTER_MODELS
-    : {
-        easy: DIRECT_DEEPSEEK_MODEL,
-        normal: DIRECT_DEEPSEEK_MODEL,
-        hard: DIRECT_DEEPSEEK_MODEL,
-        nightmare: DIRECT_DEEPSEEK_MODEL,
-      };
-  const models = { ...defaults };
+  const models = { ...OPENROUTER_MODELS };
   for (const difficulty of DIFFICULTIES) {
     const override = input.overrides?.[difficulty]?.trim();
     if (override) models[difficulty] = override;
   }
   return new ModelRoster(
-    provider,
-    useOpenRouter
-      ? (input.openRouterUrl?.trim() || 'https://openrouter.ai/api/v1')
-      : (input.deepseekUrl?.trim() || 'https://api.deepseek.com/v1'),
-    (useOpenRouter ? input.openRouterKey : input.deepseekKey) ?? '',
-    models,
+    input.baseUrl?.trim() || 'https://openrouter.ai/api/v1',
+    input.apiKey,
     input.referer,
+    models,
   );
 }
