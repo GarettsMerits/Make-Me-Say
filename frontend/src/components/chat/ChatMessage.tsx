@@ -82,8 +82,8 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(({ message, winningWo
       */}
       {isUser && (
         <div 
-          style={{ width: MESSAGE_GRID.rightColumnWidthPx }} 
-          className="flex-shrink-0" 
+          style={{ width: MESSAGE_GRID.rightColumnWidthPx }}
+          className="col-start-2 row-start-1 flex-shrink-0"
           aria-hidden="true"
         />
       )}
@@ -102,14 +102,10 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(({ message, winningWo
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.3 }}
-        className={`rounded-2xl px-4 py-3 whitespace-pre-wrap break-words min-w-0 ${
+        className={`col-start-1 row-start-1 min-w-0 max-w-full rounded-2xl px-4 py-3 whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${
           isUser
-            // User message styling in right column only
-            // max-w-full prevents overflow beyond grid column boundary
-            // min-w-0 forces respect of grid column constraints
-            ? 'justify-self-end bg-blue-600 text-white rounded-br-sm max-w-full'
-            // LLM message styling - in left column
-            : 'bg-layer-3-light dark:bg-layer-3-dark text-gray-800 dark:text-gray-100 rounded-bl-sm max-w-full'
+            ? 'justify-self-end w-fit max-w-full bg-blue-600 text-white rounded-br-sm'
+            : 'bg-layer-3-light dark:bg-layer-3-dark text-gray-800 dark:text-gray-100 rounded-bl-sm'
         }`}
       >
 
@@ -133,8 +129,8 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(({ message, winningWo
       */}
       {!isUser && (
         <div 
-          style={{ width: MESSAGE_GRID.rightColumnWidthPx }} 
-          className="flex-shrink-0" 
+          style={{ width: MESSAGE_GRID.rightColumnWidthPx }}
+          className="col-start-2 row-start-1 flex-shrink-0"
           aria-hidden="true"
         />
       )}

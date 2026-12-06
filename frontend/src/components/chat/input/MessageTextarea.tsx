@@ -71,7 +71,7 @@ const MessageTextarea: React.FC<MessageTextareaProps> = ({
         onKeyDown={handleKeyDown}
         placeholder="Type your message... (Shift+Enter for new line)"
         disabled={isDisabled}
-        className="app-textarea composer-field pb-8"
+        className="app-textarea composer-field min-w-0 w-full max-w-full pb-8"
         rows={3}
       />
       

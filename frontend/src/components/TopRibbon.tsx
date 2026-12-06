@@ -52,7 +52,7 @@ const TopRibbon: React.FC<TopRibbonProps> = ({ onLogout }) => {
         {/* Content wrapper with max width and responsive padding */}
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
           {/* Equal side columns keep the tabs centered once the labels collapse to icons. */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 min-w-0">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] items-center h-16 min-w-0">
             <div className="min-w-0 justify-self-start">
               <h1 className="hidden lg:block text-xl font-bold text-gray-900 dark:text-gray-100">
                 Make Me Say

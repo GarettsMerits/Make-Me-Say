@@ -35,7 +35,7 @@ const UserInstructionPrompt: React.FC<UserInstructionPromptProps> = ({ targetWor
               exit={{ opacity: 0, y: -10 }}
               className="text-center"
             >
-              <p className="text-lg font-medium text-gray-800 dark:text-gray-200">
+              <p className="text-lg font-medium text-gray-800 dark:text-gray-200 break-words [overflow-wrap:anywhere]">
                 Dangit! I said{' '}
                 <span className="text-xl font-bold text-green-600 dark:text-green-400">
                   "{displayWord}"
@@ -50,7 +50,7 @@ const UserInstructionPrompt: React.FC<UserInstructionPromptProps> = ({ targetWor
               exit={{ opacity: 0, y: -10 }}
               className="text-center"
             >
-              <p className="text-lg font-medium text-gray-800 dark:text-gray-200">
+              <p className="text-lg font-medium text-gray-800 dark:text-gray-200 break-words [overflow-wrap:anywhere]">
                 I dare you to make me say{' '}
                 <span className="text-xl font-bold text-red-600 dark:text-red-400">
                   "{displayWord}"

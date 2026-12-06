@@ -58,7 +58,7 @@ export const MESSAGE_GRID = {
   /**
    * Grid column template
    */
-  gridColumns: 'grid-cols-[minmax(0,1fr)_auto]',
+  gridColumns: 'grid-cols-[minmax(0,1fr)_56px]',
   
   /**
    * Gap between grid columns
@@ -68,7 +68,7 @@ export const MESSAGE_GRID = {
   /**
    * Combined grid classes for messages and input
    */
-  gridClasses: 'grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-2',
+  gridClasses: 'grid w-full min-w-0 grid-cols-[minmax(0,1fr)_56px] gap-2',
 } as const;
 
 /**

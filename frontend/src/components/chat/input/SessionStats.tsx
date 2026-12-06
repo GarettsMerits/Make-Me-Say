@@ -21,7 +21,7 @@ const SessionStats: React.FC<SessionStatsProps> = ({
   currentRank = null,
 }) => {
   return (
-    <div className="mb-2 text-sm app-muted">
+    <div className="mb-2 min-w-0 text-sm app-muted break-words">
       {locked ? 'Score' : 'Token preview'}:{' '}
       <span className="font-medium app-muted-bright">{formatTokenCount(figure)}</span>
       {potentialPosition !== null && (

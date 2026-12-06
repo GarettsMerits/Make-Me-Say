@@ -47,7 +47,7 @@ const MainApplication: React.FC<MainApplicationProps> = ({ onLogout }) => {
   };
 
   return (
-    <div className={`h-full flex flex-col overflow-hidden bg-layer-1-light dark:bg-layer-1-dark transition-colors ${isDarkMode ? 'dark' : ''}`}>
+    <div className={`h-full min-w-0 max-w-full flex flex-col overflow-x-clip overflow-hidden bg-layer-1-light dark:bg-layer-1-dark transition-colors ${isDarkMode ? 'dark' : ''}`}>
       <TopRibbon onLogout={onLogout} />
 
       <div className="relative flex-1 min-h-0 overflow-hidden">

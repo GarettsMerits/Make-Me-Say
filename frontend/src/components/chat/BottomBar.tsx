@@ -62,7 +62,7 @@ const BottomBar: React.FC<BottomBarProps> = ({ onSubmit, onReset, rejectedDraft 
   return (
     <>
       {/* ── Main sticky bar ─────────────────────────────────────────────────── */}
-      <div className="bar-bottom shrink-0">
+      <div className="bar-bottom w-full min-w-0 shrink-0 overflow-x-clip">
         <div className={getChatContainerClasses('py-4')}>
 
           {choosing ? (
@@ -107,7 +107,7 @@ const BottomBar: React.FC<BottomBarProps> = ({ onSubmit, onReset, rejectedDraft 
               />
               <form
                 onSubmit={(e) => { e.preventDefault(); submitMessage(); }}
-                className={`${MESSAGE_GRID.gridColumns} ${MESSAGE_GRID.gridGap} grid items-end`}
+                className={`${MESSAGE_GRID.gridColumns} ${MESSAGE_GRID.gridGap} grid w-full min-w-0 items-end`}
               >
                 <MessageTextarea
                   value={inputText}

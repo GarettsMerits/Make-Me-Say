@@ -13,8 +13,10 @@ html.dark {
 html,
 body {
   width: 100%;
+  max-width: 100%;
   height: 100%;
   overflow: hidden;
+  overflow-x: clip;
   overscroll-behavior: none;
 }
 
@@ -24,9 +26,19 @@ body {
   right: 0;
   top: var(--vv-top, 0px);
   width: 100%;
+  min-width: 0;
   max-width: 100%;
   height: var(--vv-height, 100svh);
   overflow: hidden;
+  overflow-x: clip;
+  touch-action: pan-y;
+}
+
+/* A textarea's placeholder is otherwise its minimum width, which is wider than a phone. */
+#root input,
+#root textarea {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .composer-field {

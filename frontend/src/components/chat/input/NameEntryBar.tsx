@@ -85,7 +85,7 @@ const NameEntryBar: React.FC<NameEntryBarProps> = ({
       {/* Name field + action buttons — compact row */}
       <div className="flex items-stretch gap-2">
         {/* Expands to fill remaining width */}
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <input
             type="text"
             value={name}
@@ -95,7 +95,7 @@ const NameEntryBar: React.FC<NameEntryBarProps> = ({
             maxLength={32}
             autoFocus
             className={[
-              'w-full px-4 py-3',
+              'w-full min-w-0 max-w-full px-4 py-3',
               'bg-layer-3-light dark:bg-layer-3-dark',
               'text-gray-800 dark:text-gray-100 rounded-lg',
               'border',
