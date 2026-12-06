@@ -50,54 +50,27 @@ const TopRibbon: React.FC<TopRibbonProps> = ({ onLogout }) => {
       <div className="shrink-0 z-40 bg-layer-2-light dark:bg-layer-2-dark border-b border-gray-200 dark:border-gray-800 transition-colors">
         
         {/* Content wrapper with max width and responsive padding */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          {/* 
-            Main flex container - distributes sections across the ribbon
-            FLEXBOX:
-            - justify-center: centers the navigation tabs
-            - items-center: vertically centers all children
-            - h-16: sets fixed height (4rem / 64px)
-            - relative: allows absolute positioning of corner sections
-          */}
-          <div className="flex justify-center items-center h-16 relative">
-            
-            {/* LEFT SECTION: Logo/Title */}
-            {/* Hidden on smaller screens to prevent tab wrapping (lg:flex = show on large+ screens) */}
-            {/* Positioned absolutely in left corner */}
-            <div className="hidden lg:flex items-center absolute left-0">
-              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+          {/* Equal side columns keep the tabs centered once the labels collapse to icons. */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 min-w-0">
+            <div className="min-w-0 justify-self-start">
+              <h1 className="hidden lg:block text-xl font-bold text-gray-900 dark:text-gray-100">
                 Make Me Say
               </h1>
             </div>
 
-            {/* 
-              CENTER SECTION: Navigation tabs
-              COMPONENT COMPOSITION:
-              - NavigationTabs owns nav items and button rendering
-              - We just pass down what it needs from the store
-              - Centered by parent's justify-center
-            */}
-            <NavigationTabs 
+            <NavigationTabs
               currentPage={currentPage}
               onPageChange={setCurrentPage}
             />
 
-            {/* 
-              RIGHT SECTION: Controls
-              COMPONENT COMPOSITION:
-              - RibbonControls owns dark mode toggle and logout button
-              - We pass down state/callbacks it needs
-              - Positioned absolutely in right corner
-            */}
-            <div className="absolute right-0">
+            <div className="col-start-3 justify-self-end">
               <RibbonControls
                 isDarkMode={isDarkMode}
                 onToggleDarkMode={toggleDarkMode}
                 onLogout={onLogout}
               />
             </div>
-            
           </div>
         </div>
       </div>

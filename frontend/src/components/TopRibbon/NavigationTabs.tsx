@@ -41,7 +41,7 @@ const NavigationTabs: React.FC<NavigationTabsProps> = ({ currentPage, onPageChan
   ] as const;
 
   return (
-    <nav className="flex space-x-1">
+    <nav className="flex max-w-full items-center justify-center gap-0.5 sm:gap-1">
       {/* 
         ARRAY MAPPING PATTERN:
         - .map() transforms each item in navItems array into a React element

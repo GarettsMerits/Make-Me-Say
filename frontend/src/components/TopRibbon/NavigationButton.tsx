@@ -37,7 +37,7 @@ const NavigationButton: React.FC<NavigationButtonProps> = ({
       onClick={onClick}
       
       className={`
-        px-4 py-2 rounded-lg font-medium transition-colors relative overflow-hidden
+        inline-flex items-center justify-center px-2.5 py-2 md:px-4 rounded-lg font-medium transition-colors relative overflow-hidden
         ${isActive
           ? 'text-gray-900 dark:text-gray-100 bg-layer-3-light dark:bg-layer-3-dark'
           : 'text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-layer-3-light/50 dark:hover:bg-layer-3-dark/50'
@@ -49,7 +49,7 @@ const NavigationButton: React.FC<NavigationButtonProps> = ({
       whileTap={{ scale: 0.95 }}     // Slightly shrink when clicked
     >
       {/* Button content: icon + label */}
-      <span className="mr-2">{icon}</span>
+      <span className="md:mr-2">{icon}</span>
       {/* Hide label text on smaller screens to prevent overlap with controls */}
       <span className="hidden md:inline">{label}</span>
       

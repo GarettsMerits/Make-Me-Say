@@ -62,7 +62,10 @@ const ChatMessagesContainer: React.FC<ChatMessagesContainerProps> = ({
    * - Loading state changes (typing indicator appears/disappears)
    */
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const scroller = messagesEndRef.current?.closest('[data-chat-scroll]');
+    if (scroller instanceof HTMLElement) {
+      scroller.scrollTop = scroller.scrollHeight;
+    }
   }, [messages, isLoading]);
 
   /**

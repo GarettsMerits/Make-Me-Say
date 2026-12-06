@@ -24,6 +24,7 @@ body {
   right: 0;
   top: var(--vv-top, 0px);
   width: 100%;
+  max-width: 100%;
   height: var(--vv-height, 100svh);
   overflow: hidden;
 }

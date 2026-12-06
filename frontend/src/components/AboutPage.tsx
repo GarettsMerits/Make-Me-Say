@@ -1,84 +1,63 @@
 /**
- * About page component that displays project information, tech stack details,
- * feature overview, and gameplay instructions. Provides context about the
- * "Make Me Say" game and its implementation.
+ * What the public site is, and where the source lives.
  */
 import React from 'react';
 
+const REPO_URL = 'https://github.com/GarettsMerits/Make-Me-Say';
+
 const AboutPage: React.FC = () => {
   return (
-    <div className="h-full overflow-y-auto">
-      {/* Layer 2 container - first level bubble */}
+    <div className="h-full overflow-x-hidden overflow-y-auto">
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="card">
-          
-          <h2 className="app-heading mb-4">
-            ℹ️ About Make Me Say
-          </h2>
-          
+          <h2 className="app-heading mb-4">ℹ️ About Make Me Say</h2>
+
           <div className="space-y-6 app-body">
+            <p>
+              Make Me Say is a game of getting a model to say a word it was told to avoid.
+              A lower token count is a better score, and each difficulty keeps its own leaderboard.
+            </p>
+
             <section>
-
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-2">
-                Tech Stack
-              </h3>
-
+              <h3 className="app-subheading mb-2">Tech stack</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Layer 3 nested containers */}
                 <div className="card-inner">
-
                   <h4 className="app-label">Frontend</h4>
-
                   <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-300">
-                    <li>• React with TypeScript</li>
-                    <li>• Tailwind CSS</li>
-                    <li>• Framer Motion</li>
-                    <li>• Zustand (State Management)</li>
+                    <li>React and TypeScript</li>
+                    <li>Tailwind CSS</li>
+                    <li>Framer Motion</li>
+                    <li>Zustand</li>
                   </ul>
-
                 </div>
-
-
                 <div className="card-inner">
-                  
-                  <h4 className="app-label">Backend</h4>
-                  
+                  <h4 className="app-label">Server</h4>
                   <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-300">
-                    <li>• Node.js, Express, and TypeScript</li>
-                    <li>• MySQL</li>
-                    <li>• Model calls stay on the server</li>
+                    <li>Node.js, Express, and TypeScript</li>
+                    <li>MySQL</li>
+                    <li>OpenRouter for every chat</li>
+                    <li>Cloudflare Turnstile on sign-in</li>
                   </ul>
-
                 </div>
-
               </div>
-
+              <p className="mt-3 text-sm app-muted">
+                The model key and the prompts stay on the server. Each difficulty calls a different OpenRouter model.
+              </p>
             </section>
 
-
             <section>
-              
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-2">
-                Features
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                
-                <ul className="space-y-1">
-                  <li>• 🌙 Dark/Light mode</li>
-                  <li>• 📱 Mobile responsive</li>
-                  <li>• 🔒 Passphrase gate</li>
-                  <li>• ⚡ Real-time chat</li>
-                </ul>
-
-                <ul className="space-y-1">
-                  <li>• 📊 Token tracking</li>
-                  <li>• 🏆 Live leaderboard</li>
-                  <li>• 🎯 Strategic gameplay</li>
-                  <li>• 💾 Session persistence</li>
-                </ul>
-
-              </div>
+              <h3 className="app-subheading mb-2">Source</h3>
+              <p>
+                The project is on GitHub:{' '}
+                <a
+                  href={REPO_URL}
+                  className="text-blue-600 dark:text-blue-400 underline break-all"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GarettsMerits/Make-Me-Say
+                </a>
+              </p>
             </section>
           </div>
         </div>

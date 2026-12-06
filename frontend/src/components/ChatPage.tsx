@@ -48,7 +48,7 @@ const ChatPage: React.FC = () => {
   } = useChatLogic();
 
   return (
-    <div className="absolute inset-0 flex flex-col bg-layer-1-light dark:bg-layer-1-dark">
+    <div className="absolute inset-0 flex min-h-0 flex-col overflow-hidden bg-layer-1-light dark:bg-layer-1-dark">
 
       {/* Difficulty selection dialog — new game welcome or reset chooser */}
       {showDifficultyDialog && (

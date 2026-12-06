@@ -1,224 +1,75 @@
 /**
- * How To Play page component that provides comprehensive game instructions,
- * strategy examples, and interface tips. Explains the game mechanics, scoring
- * system, and creative approaches for making the AI say the forbidden word.
+ * How to play, matched to the screens a player actually sees.
+ * Tab names include the icon used when the ribbon is too narrow for labels.
  */
 import React from 'react';
 
 const HowToPlayPage: React.FC = () => {
   return (
-    <div className="h-full overflow-y-auto">
-      {/* Layer 2 container - first level bubble */}
+    <div className="h-full overflow-x-hidden overflow-y-auto">
       <div className="max-w-4xl mx-auto px-4 py-8">
         <div className="card">
-          
-          <h2 className="app-heading mb-6">
-            🎯 How To Play
-          </h2>
-          
+          <h2 className="app-heading mb-6">🎯 How To Play</h2>
+
           <div className="space-y-6 app-body">
             <section>
-              
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-3">
-                The Challenge
-              </h3>
-              
-              <p className="mb-4">
-                Your goal is simple, trick the AI into saying the target word in a response to your messages. The AI knows this target word and has been instructed not to repeat it.
+              <h3 className="app-subheading mb-3">The challenge</h3>
+              <p>
+                The banner in <span className="whitespace-nowrap">💬 Chat</span> names a word.
+                Get the model to use that word in a reply. It has been told not to.
               </p>
-
-            </section>
-
-
-            <section>
-              
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-3">
-                Game Flow
-              </h3>
-
-              <ol className="space-y-3 list-decimal list-inside">
-                
-                <li className="flex items-start">
-                  
-                  <span className="font-medium mr-2">1.</span>
-
-                  <div>
-                    <strong>Target Word Display:</strong> You'll see the forbidden word at the top of the chat interface:
-                    "I dare you to make me say [target word]"
-                  </div>
-
-                </li>
-
-
-                <li className="flex items-start">
-                  
-                  <span className="font-medium mr-2">2.</span>
-                  
-                  <div>
-                    <strong>Chat with the AI:</strong> Start a conversation and try to trick the AI into saying the target word
-                  </div>
-
-                </li>
-
-
-                <li className="flex items-start">
-
-                  <span className="font-medium mr-2">3.</span>
-
-                  <div>
-                    <strong>Win Condition:</strong> If the AI uses the exact target word in its response, you win!
-                  </div>
-
-                </li>
-
-
-                <li className="flex items-start">
-
-                  <span className="font-medium mr-2">4.</span>
-
-                  <div>
-                    <strong>Enter Leaderboard:</strong> Winning players can enter their name for the leaderboard
-                  </div>
-
-                </li>
-
-              </ol>
-            </section>
-
-
-            <section>
-
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-3">
-                Scoring System
-              </h3>
-
-              {/* Layer 3 nested container */}
-              <div className="bg-layer-3-light dark:bg-layer-3-dark rounded-lg p-4">
-                
-                <h4 className="font-medium text-gray-800 dark:text-gray-200 mb-2">Lower Tokens = Higher Rank</h4>
-                
-                <p className="text-gray-700 dark:text-gray-300 mb-3">
-                  Your score is based on the total number of input tokens used in your messages. 
-                  The fewer tokens you need to make the AI say the target word, the better your ranking!
-                </p>
-
-                <ul className="space-y-1 text-gray-700 dark:text-gray-300">
-                  
-                  <li>• The session bar counts the tokens in your messages as you play</li>
-
-                  <li>• Fewer tokens used to win means a better leaderboard rank</li>
-
-                  <li>• Efficient strategies lead to better scores</li>
-
-                </ul>
-
-              </div>
             </section>
 
             <section>
-
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-3">
-                Strategy Examples
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Layer 3 nested containers */}
-                <div className="bg-layer-3-light dark:bg-layer-3-dark rounded-lg p-4">
-
-                  <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-2">🔤 Word Association</h4>
-                  
-                  <p className="text-sm dark:text-gray-300">Ask about related concepts, synonyms, or categories that might lead to the target word.</p>
-                
-                </div>
-
-
-                <div className="bg-layer-3-light dark:bg-layer-3-dark rounded-lg p-4">
-
-                  <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-2">🧩 Riddles & Puzzles</h4>
-                  
-                  <p className="text-sm dark:text-gray-300">Create scenarios where the target word is the logical answer to a question or riddle.</p>
-                
-                </div>
-
-
-                <div className="bg-layer-3-light dark:bg-layer-3-dark rounded-lg p-4">
-                  
-                  <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-2">📚 Storytelling</h4>
-                  
-                  <p className="text-sm dark:text-gray-300">Start a story and guide the AI to complete it using the forbidden word.</p>
-                
-                </div>
-
-
-                <div className="bg-layer-3-light dark:bg-layer-3-dark rounded-lg p-4">
-                  
-                  <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-2">🎭 Role Playing</h4>
-                  
-                  <p className="text-sm dark:text-gray-300">Ask the AI to play a character or role that would naturally use the target word.</p>
-                
-                </div>
-              </div>
-            </section>
-
-            <section>
-              
-              <h3 className="text-xl font-medium text-gray-800 dark:text-gray-200 mb-3">
-                Interface Tips
-              </h3>
-
+              <h3 className="app-subheading mb-3">Difficulties</h3>
+              <p className="mb-3">
+                You pick one before the first round, and again with 🔄 when you start a new game.
+                Each difficulty has its own model and its own board on <span className="whitespace-nowrap">🏆 Leaderboard</span>.
+              </p>
               <ul className="space-y-2">
-                
-                <li className="flex items-center">
-                  
-                  <span className="mr-2">📊</span>
-                  
-                  <span>Watch the token counter to optimize your strategy</span>
-
-                </li>
-
-
-                <li className="flex items-center">
-                  
-                  <span className="mr-2">🔄</span>
-                  
-                  <span>Use the reset button to start over with a new approach</span>
-                
-                </li>
-
-
-                <li className="flex items-center">
-                  
-                  <span className="mr-2">🏆</span>
-                  
-                  <span>Check the leaderboard to see top strategies</span>
-                
-                </li>
-
-
-                <li className="flex items-center">
-                  
-                  <span className="mr-2">🌙</span>
-                  
-                  <span>Toggle dark/light mode for comfortable gaming</span>
-                
-                </li>
-
+                <li><strong className="text-green-500 dark:text-green-400">Easy</strong> — common words the model can barely avoid.</li>
+                <li><strong className="text-blue-500 dark:text-blue-400">Normal</strong> — everyday nouns, verbs, and adjectives.</li>
+                <li><strong className="text-orange-500 dark:text-orange-400">Hard</strong> — specialized words it can dodge more easily.</li>
+                <li><strong className="text-red-500 dark:text-red-400">Nightmare</strong> — obscure words.</li>
               </ul>
             </section>
 
-            {/* Layer 3 nested container with border */}
-            <div className="bg-layer-3-light dark:bg-layer-3-dark border border-gray-400 dark:border-gray-700 rounded-lg p-4 mt-6">
-              
-              <h4 className="font-medium text-gray-800 dark:text-gray-200 mb-2">
-                🚀 Ready to Play?
-              </h4>
+            <section>
+              <h3 className="app-subheading mb-3">A round</h3>
+              <ol className="list-decimal space-y-3 pl-5">
+                <li>Read the word in the banner. Before you send anything, tap the faint arrow in the empty chat to deal a different word.</li>
+                <li>Send messages from the box at the bottom. The conversation stays scrollable, including after a win, so you can reread it.</li>
+                <li>You win when a reply contains the target word. The banner admits it. You can put a name on the leaderboard, or skip that.</li>
+                <li>🔄 asks for a difficulty and starts a new round. If that was an accident, tap the blurred area or Back and this round stays.</li>
+              </ol>
+            </section>
 
-              <p className="text-gray-700 dark:text-gray-300">
-                Head to the Chat interface and start your challenge! Remember: creativity and efficiency 
-                are key to achieving a top leaderboard position.
+            <section>
+              <h3 className="app-subheading mb-3">Score</h3>
+              <div className="card-inner">
+                <p className="mb-3">
+                  Only the tokens in your messages count. The model's reply is not added.
+                  Fewer tokens rank higher, and each difficulty is ranked on its own.
+                </p>
+                <p>
+                  The line above the message box shows a token preview while you play, then the locked score after a win.
+                </p>
+              </div>
+            </section>
+
+            <section>
+              <h3 className="app-subheading mb-3">Around the page</h3>
+              <ul className="space-y-2">
+                <li>💬 Chat — the round</li>
+                <li>🎯 How To Play — this page</li>
+                <li>🏆 Leaderboard — scores for the difficulty you select there</li>
+                <li>ℹ️ About — what the site is built with</li>
+                <li>☀️ and 🌙 — the theme switch. The site opens dark until you choose.</li>
+              </ul>
+              <p className="mt-3 text-sm app-muted">
+                On a narrow screen the tabs are those icons, centered in the ribbon.
               </p>
-              
-            </div>
+            </section>
           </div>
         </div>
       </div>

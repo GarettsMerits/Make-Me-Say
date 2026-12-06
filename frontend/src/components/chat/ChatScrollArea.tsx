@@ -36,11 +36,11 @@ const ChatScrollArea: React.FC<ChatScrollAreaProps> = ({
   onReroll,
   isRerolling,
 }) => (
-  <div className="flex-1 relative overflow-hidden">
+  <div className="flex-1 min-h-0 relative overflow-hidden">
 
     {/* Scrollable viewport — messages stack from the bottom up */}
-    <div className="absolute inset-0 overflow-y-auto scrollbar-hide">
-      <div className={getChatContainerClasses('h-full flex flex-col justify-end')}>
+    <div data-chat-scroll className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-y-contain scrollbar-hide">
+      <div className={getChatContainerClasses('min-h-full flex flex-col justify-end')}>
         <ChatMessagesContainer
           messages={messages}
           isLoading={isLoading}

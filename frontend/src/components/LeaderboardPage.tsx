@@ -167,7 +167,7 @@ const LeaderboardPage: React.FC = () => {
   }, [pendingHighlightId, isLoading, entries, setPendingHighlightId]);
 
   return (
-    <div className="h-full overflow-y-auto">
+    <div className="h-full overflow-x-hidden overflow-y-auto">
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
 
         {/* ── Header ── */}

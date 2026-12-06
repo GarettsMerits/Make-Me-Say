@@ -44,7 +44,7 @@ const RerollOverlay: React.FC<RerollOverlayProps> = ({ onReroll, isRerolling }) 
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          className="w-80 h-80 shrink-0"
+          className="h-40 w-40 max-w-full sm:h-64 sm:w-64 md:h-80 md:w-80 shrink-0"
           aria-hidden="true"
         >
           <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z" />
