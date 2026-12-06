@@ -1,7 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('ui-preferences') || 'null');
+        var state = saved && saved.state;
+        if (state && state.themeChosen === true && state.isDarkMode === false) {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />

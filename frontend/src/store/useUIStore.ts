@@ -22,6 +22,12 @@ export type LeaderboardTab = Difficulty;
 interface UIState {
   // ===== STATE =====
   isDarkMode: boolean;              // Dark mode toggle state
+  /**
+   * True after the visitor uses the theme toggle.
+   * A stored light mode from before this flag existed was the old default,
+   * not a choice, and comes back as dark mode.
+   */
+  themeChosen: boolean;
   currentPage: PageType;            // Currently active page/route
   /**
    * When set, LeaderboardPage will scroll to the row with this DB id and
@@ -56,7 +62,8 @@ export const useUIStore = create<UIState>()(
   persist(
     (set) => ({
       // ===== INITIAL VALUES =====
-      isDarkMode: false,
+      isDarkMode: true,
+      themeChosen: false,
       currentPage: 'howtoplay',
       pendingHighlightId: null,
       hasSeenGame: false,
@@ -64,8 +71,9 @@ export const useUIStore = create<UIState>()(
       
       // ===== ACTION IMPLEMENTATIONS =====
       
-      toggleDarkMode: () => set((state) => ({ 
-        isDarkMode: !state.isDarkMode 
+      toggleDarkMode: () => set((state) => ({
+        isDarkMode: !state.isDarkMode,
+        themeChosen: true,
       })),
       
       setCurrentPage: (page) => set({ currentPage: page }),
@@ -78,7 +86,16 @@ export const useUIStore = create<UIState>()(
     }),
     {
       name: 'ui-preferences',  // localStorage key
-      // No partialize needed - we want to persist everything in this store
+      version: 1,
+      migrate: (persisted, version) => {
+        const prior = (persisted ?? {}) as Partial<UIState>;
+        if (version >= 1) return prior as UIState;
+        return {
+          ...prior,
+          isDarkMode: true,
+          themeChosen: prior.isDarkMode === true,
+        };
+      },
     }
   )
 );
