@@ -44,9 +44,7 @@ const NavigationButton: React.FC<NavigationButtonProps> = ({
         }
       `}
 
-      // Framer Motion props for smooth interactive animations
-      whileHover={{ scale: 1.05 }}   // Slightly grow on hover
-      whileTap={{ scale: 0.95 }}     // Slightly shrink when clicked
+      whileTap={{ scale: 0.95 }}
     >
       {/* Button content: icon + label */}
       <span className="md:mr-2">{icon}</span>

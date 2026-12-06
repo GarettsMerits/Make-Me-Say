@@ -47,7 +47,7 @@ const TopRibbon: React.FC<TopRibbonProps> = ({ onLogout }) => {
         - top-0 left-0 right-0: stretches across entire top edge
         - z-50: stacking order ensures it stays above other content (z-index: 50)
       */}
-      <div className="shrink-0 z-40 bg-layer-2-light dark:bg-layer-2-dark border-b border-gray-200 dark:border-gray-800 transition-colors">
+      <div className="z-40 min-w-0 shrink-0 overflow-x-hidden border-b border-gray-200 bg-layer-2-light transition-colors dark:border-gray-800 dark:bg-layer-2-dark">
         
         {/* Content wrapper with max width and responsive padding */}
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">

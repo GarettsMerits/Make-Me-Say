@@ -53,10 +53,7 @@ const RibbonControls: React.FC<RibbonControlsProps> = ({
         className="btn-ghost"
         
         // Animation props for smooth interaction
-        whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        
-        // Accessibility: screen readers will announce this label
         aria-label="Toggle dark mode"
       >
         {/* Conditional rendering: show sun in dark mode, moon in light mode */}
@@ -67,7 +64,6 @@ const RibbonControls: React.FC<RibbonControlsProps> = ({
       <motion.button
         onClick={handleLogout}
         className="btn-danger text-2xl"
-        whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         aria-label="Logout"
         // title attribute shows tooltip on hover

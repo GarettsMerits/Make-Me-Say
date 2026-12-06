@@ -50,7 +50,7 @@ const MainApplication: React.FC<MainApplicationProps> = ({ onLogout }) => {
     <div className={`h-full min-w-0 max-w-full flex flex-col overflow-x-clip overflow-hidden bg-layer-1-light dark:bg-layer-1-dark transition-colors ${isDarkMode ? 'dark' : ''}`}>
       <TopRibbon onLogout={onLogout} />
 
-      <div className="relative flex-1 min-h-0 overflow-hidden">
+      <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden [transform:translateZ(0)]">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={currentPage}

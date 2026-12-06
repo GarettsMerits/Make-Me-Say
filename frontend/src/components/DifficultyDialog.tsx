@@ -90,7 +90,7 @@ const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, onCancel
       {/* Backdrop */}
       <motion.div
         key="difficulty-backdrop"
-        className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto bg-black/50 px-4 backdrop-blur-sm"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -99,7 +99,7 @@ const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, onCancel
         {/* Dialog panel */}
         <motion.div
           key="difficulty-panel"
-          className="w-full max-w-md mx-4 my-4 max-h-[calc(100%-2rem)] overflow-y-auto bg-layer-2-light dark:bg-layer-2-dark rounded-2xl shadow-2xl p-6 space-y-5"
+          className="my-4 max-h-[calc(100%-2rem)] w-full min-w-0 max-w-md overflow-x-hidden overflow-y-auto rounded-2xl bg-layer-2-light p-6 shadow-2xl space-y-5 dark:bg-layer-2-dark"
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 20 }}

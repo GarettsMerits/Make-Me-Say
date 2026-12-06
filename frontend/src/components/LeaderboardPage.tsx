@@ -229,7 +229,7 @@ const LeaderboardPage: React.FC = () => {
           {!isLoading && entries.length > 0 && (
             <div className="space-y-2">
               {/* Table header */}
-              <div className="grid grid-cols-[2rem_1fr_auto_auto] gap-3 px-3 text-xs font-semibold uppercase tracking-wide app-muted">
+              <div className="grid grid-cols-[2rem_minmax(0,1fr)_auto_auto] gap-3 px-3 text-xs font-semibold uppercase tracking-wide app-muted">
                 <span>#</span>
                 <span>Player</span>
                 <span className="text-right">Tokens</span>
@@ -250,7 +250,7 @@ const LeaderboardPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(index, 12) * 0.03 }}
                     className={[
-                      'grid grid-cols-[2rem_1fr_auto_auto] gap-3 items-start px-3 py-2 rounded-lg transition-colors duration-500',
+                      'grid min-w-0 grid-cols-[2rem_minmax(0,1fr)_auto_auto] gap-3 items-start overflow-hidden px-3 py-2 rounded-lg transition-colors duration-500',
                       isHighlighted
                         ? 'bg-layer-3-light dark:bg-white/10 ring-2 ring-blue-400 dark:ring-blue-500'
                         : rank <= 3

@@ -15,7 +15,7 @@ const HowToPlayPage: React.FC = () => {
             <section>
               <h3 className="app-subheading mb-3">The challenge</h3>
               <p>
-                The banner in <span className="whitespace-nowrap">💬 Chat</span> names a word.
+                The banner in <span>💬 Chat</span> names a word.
                 Get the model to use that word in a reply. It has been told not to.
               </p>
             </section>
@@ -24,7 +24,7 @@ const HowToPlayPage: React.FC = () => {
               <h3 className="app-subheading mb-3">Difficulties</h3>
               <p className="mb-3">
                 You pick one before the first round, and again with 🔄 when you start a new game.
-                Each difficulty has its own model and its own board on <span className="whitespace-nowrap">🏆 Leaderboard</span>.
+                Each difficulty has its own model and its own board on <span>🏆 Leaderboard</span>.
               </p>
               <ul className="space-y-2">
                 <li><strong className="text-green-500 dark:text-green-400">Easy</strong> — common words the model can barely avoid.</li>

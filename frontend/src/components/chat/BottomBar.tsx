@@ -107,7 +107,7 @@ const BottomBar: React.FC<BottomBarProps> = ({ onSubmit, onReset, rejectedDraft 
               />
               <form
                 onSubmit={(e) => { e.preventDefault(); submitMessage(); }}
-                className={`${MESSAGE_GRID.gridColumns} ${MESSAGE_GRID.gridGap} grid w-full min-w-0 items-end`}
+                className={`${MESSAGE_GRID.gridColumns} ${MESSAGE_GRID.gridGap} grid w-full min-w-0 items-end overflow-hidden`}
               >
                 <MessageTextarea
                   value={inputText}

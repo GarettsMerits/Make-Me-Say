@@ -63,7 +63,7 @@ const MessageTextarea: React.FC<MessageTextareaProps> = ({
   };
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0 overflow-hidden">
       <textarea
         ref={textareaRef}
         value={value}
@@ -71,6 +71,7 @@ const MessageTextarea: React.FC<MessageTextareaProps> = ({
         onKeyDown={handleKeyDown}
         placeholder="Type your message... (Shift+Enter for new line)"
         disabled={isDisabled}
+        cols={1}
         className="app-textarea composer-field min-w-0 w-full max-w-full pb-8"
         rows={3}
       />

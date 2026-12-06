@@ -33,7 +33,7 @@ export const CHAT_LAYOUT = {
    * Combined container classes
    * Use this for the wrapper div that contains messages or input
    */
-  containerClasses: 'max-w-4xl mx-auto px-4',
+  containerClasses: 'mx-auto w-full min-w-0 max-w-4xl px-4',
 } as const;
 
 /**

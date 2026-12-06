@@ -32,21 +32,32 @@ export const usePageTransitions = () => {
     previousPageRef.current = currentPage;
   }, [currentPage]);
 
-  // Animation variants for page transitions
-  const slideVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? '100%' : '-100%',
-      zIndex: 1,
-    }),
-    center: {
-      x: 0,
-      zIndex: 1,
-    },
-    exit: (dir: number) => ({
-      x: dir > 0 ? '-100%' : '100%',
-      zIndex: 0,
-    }),
-  };
+  // A sideways slide is wider than the screen while it runs. Mobile Safari
+  // keeps that extra width and lets the page pan after the animation ends.
+  const slideHorizontally = typeof window.matchMedia === 'function'
+    && window.matchMedia('(pointer: fine)').matches
+    && !window.matchMedia('(pointer: coarse)').matches;
+
+  const slideVariants = slideHorizontally
+    ? {
+        enter: (dir: number) => ({
+          x: dir > 0 ? '100%' : dir < 0 ? '-100%' : 0,
+          zIndex: 1,
+        }),
+        center: {
+          x: 0,
+          zIndex: 1,
+        },
+        exit: (dir: number) => ({
+          x: dir > 0 ? '-100%' : dir < 0 ? '100%' : 0,
+          zIndex: 0,
+        }),
+      }
+    : {
+        enter: { opacity: 0, x: 0, zIndex: 1 },
+        center: { opacity: 1, x: 0, zIndex: 1 },
+        exit: { opacity: 0, x: 0, zIndex: 0 },
+      };
 
   const slideTransition = {
     type: "tween" as const,

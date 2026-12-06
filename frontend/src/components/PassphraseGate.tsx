@@ -18,7 +18,7 @@ interface PassphraseGateProps {
 const TURNSTILE_SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY ?? '';
 
 interface TurnstileApi {
-  render: (element: HTMLElement, options: { sitekey: string; callback: (token: string) => void }) => void;
+  render: (element: HTMLElement, options: { sitekey: string; size?: 'flexible'; callback: (token: string) => void }) => void;
 }
 
 const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
@@ -50,6 +50,7 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
       if (cancelled || !turnstile || !turnstileHost.current) return;
       turnstile.render(turnstileHost.current, {
         sitekey: TURNSTILE_SITE_KEY,
+        size: 'flexible',
         callback: (token) => setTurnstileToken(token),
       });
     };
@@ -77,7 +78,7 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
 
   return (
     <div className="h-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center px-4">
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 w-full max-w-sm">
+      <div className="w-full min-w-0 max-w-sm overflow-hidden rounded-lg bg-white p-5 shadow-lg dark:bg-gray-800 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <input
@@ -90,7 +91,11 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
             />
           </div>
 
-          {TURNSTILE_SITE_KEY && <div ref={turnstileHost} />}
+          {TURNSTILE_SITE_KEY && (
+            <div className="w-full min-w-0 overflow-hidden">
+              <div ref={turnstileHost} />
+            </div>
+          )}
 
           {error && (
             <div className="text-red-500 dark:text-red-400 text-sm text-center">
