@@ -103,6 +103,23 @@ it('ignores reset while a reply is still arriving, and that reply can still win'
   expect(result.current.showDifficultyDialog).toBe(true);
 });
 
+it('closes a reset without starting a new round', () => {
+  const { result } = renderHook(() => useChatLogic());
+
+  act(() => {
+    result.current.handleReset();
+  });
+  expect(result.current.showDifficultyDialog).toBe(true);
+
+  act(() => {
+    result.current.handleDifficultyCancel();
+  });
+
+  expect(result.current.showDifficultyDialog).toBe(false);
+  expect(useGameStore.getState().sessionId).toBe('session-1');
+  expect(useGameStore.getState().targetWord).toBe('banana');
+});
+
 it('does not end the round when reset was already open and the reply is still arriving', async () => {
   let callbacks: StreamCallbacks | undefined;
   send.mockImplementation(async (_request, next) => {

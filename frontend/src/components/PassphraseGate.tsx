@@ -76,7 +76,7 @@ const PassphraseGate: React.FC<PassphraseGateProps> = ({ onAuthenticated }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 flex items-center justify-center px-4">
+    <div className="h-full bg-gray-100 dark:bg-gray-900 flex items-center justify-center px-4">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 w-full max-w-sm">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>

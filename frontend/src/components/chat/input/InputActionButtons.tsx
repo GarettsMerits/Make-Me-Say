@@ -10,7 +10,7 @@
  */
 import React from 'react';
 import { motion } from 'framer-motion';
-import { INPUT_BOX, MESSAGE_GRID } from '../../../styles/chatLayout';
+import { MESSAGE_GRID } from '../../../styles/chatLayout';
 
 interface InputActionButtonsProps {
   isLoading: boolean;
@@ -42,12 +42,9 @@ const InputActionButtons: React.FC<InputActionButtonsProps> = ({
   onSubmit,
 }) => {
   return (
-    <div 
-      className="flex flex-col gap-2" 
-      style={{ 
-        height: INPUT_BOX.textareaHeightPx, 
-        width: MESSAGE_GRID.rightColumnWidthPx 
-      }}
+    <div
+      className="composer-field flex flex-col gap-2"
+      style={{ width: MESSAGE_GRID.rightColumnWidthPx }}
     >
       {/* 
         Reset button — always clickable so the player can change difficulty

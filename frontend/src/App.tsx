@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PassphraseGate from './components/PassphraseGate';
 import MainApplication from './components/MainApplication';
+import { useVisualViewport } from './hooks/useVisualViewport';
 import { checkSession, logout } from './utils/api';
 import './App.css';
 
@@ -8,6 +9,7 @@ import './App.css';
 const SESSION_AUTHENTICATED_KEY = 'authenticated';
 
 function App() {
+  useVisualViewport();
   const [isAuthenticated, setIsAuthenticated] = useState(
     () => sessionStorage.getItem(SESSION_AUTHENTICATED_KEY) === 'true',
   );

@@ -7,6 +7,31 @@ html.dark {
   background-color: #171717;
 }
 
+/* The document itself does not scroll. #root tracks the visible viewport,
+   so the keyboard and the browser address bar resize the page instead of
+   covering the banner or the message box. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vv-top, 0px);
+  width: 100%;
+  height: var(--vv-height, 100svh);
+  overflow: hidden;
+}
+
+.composer-field {
+  height: min(120px, 22dvh);
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -68,6 +93,7 @@ code {
 
   .bar-bottom {
     @apply sticky bottom-0 z-40 bg-layer-1-light dark:bg-layer-1-dark border-t border-gray-200 dark:border-gray-800;
+    min-height: min(180px, 40dvh);
   }
 
   /* ── Typography ──────────────────────────────────────────────────────────── */

@@ -26,7 +26,7 @@
  */
 import React from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { getChatContainerClasses, MESSAGE_GRID, BAR_BOTTOM } from '../../styles/chatLayout';
+import { getChatContainerClasses, MESSAGE_GRID } from '../../styles/chatLayout';
 import { useBottomBar } from '../../hooks/useBottomBar';
 import SessionStats       from './input/SessionStats';
 import MessageTextarea    from './input/MessageTextarea';
@@ -63,7 +63,7 @@ const BottomBar: React.FC<BottomBarProps> = ({ onSubmit, onReset, rejectedDraft 
     <>
       {/* ── Main sticky bar ─────────────────────────────────────────────────── */}
       <div className="bar-bottom shrink-0">
-        <div className={getChatContainerClasses('py-4')} style={{ minHeight: BAR_BOTTOM.heightPx }}>
+        <div className={getChatContainerClasses('py-4')}>
 
           {choosing ? (
             /* ── Victory flow ─────────────────────────────────────────────── */

@@ -34,6 +34,7 @@ const ChatPage: React.FC = () => {
     difficulty,
     showDifficultyDialog,
     handleDifficultyConfirm,
+    handleDifficultyCancel,
     isLoading,
     isWon,
     winningMessageId,
@@ -53,6 +54,7 @@ const ChatPage: React.FC = () => {
       {showDifficultyDialog && (
         <DifficultyDialog
           onConfirm={handleDifficultyConfirm}
+          onCancel={difficulty ? handleDifficultyCancel : undefined}
           isReset={!!difficulty}
           currentDifficulty={difficulty}
         />

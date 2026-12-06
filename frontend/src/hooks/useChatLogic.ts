@@ -251,6 +251,12 @@ export const useChatLogic = () => {
     setShowDifficultyDialog(true);
   };
 
+  /** Close a reset dialog without starting a new round. */
+  const handleDifficultyCancel = () => {
+    if (!difficulty) return;
+    setShowDifficultyDialog(false);
+  };
+
   /**
    * Called when the player confirms a difficulty in the dialog.
    * On first visit: records the visit and stays on chat page.
@@ -303,6 +309,7 @@ export const useChatLogic = () => {
     difficulty,
     showDifficultyDialog,
     handleDifficultyConfirm,
+    handleDifficultyCancel,
     isLoading,
     isWon,
     winningMessageId,

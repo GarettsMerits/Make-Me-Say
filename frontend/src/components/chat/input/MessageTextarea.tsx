@@ -10,7 +10,6 @@
  */
 import React, { useRef, useEffect } from 'react';
 import { formatTokenCount } from '../../../utils/tokenCounter';
-import { INPUT_BOX } from '../../../styles/chatLayout';
 
 interface MessageTextareaProps {
   value: string;
@@ -42,9 +41,11 @@ const MessageTextarea: React.FC<MessageTextareaProps> = ({
    * Auto-focus when component becomes enabled
    */
   useEffect(() => {
-    if (!isDisabled && textareaRef.current) {
-      textareaRef.current.focus();
-    }
+    if (isDisabled || !textareaRef.current) return;
+    const coarse = typeof window.matchMedia === 'function'
+      && window.matchMedia('(pointer: coarse)').matches;
+    if (coarse) return;
+    textareaRef.current.focus({ preventScroll: true });
   }, [isDisabled]);
 
   /**
@@ -70,9 +71,8 @@ const MessageTextarea: React.FC<MessageTextareaProps> = ({
         onKeyDown={handleKeyDown}
         placeholder="Type your message... (Shift+Enter for new line)"
         disabled={isDisabled}
-        className="app-textarea pb-8"
+        className="app-textarea composer-field pb-8"
         rows={3}
-        style={{ height: INPUT_BOX.textareaHeightPx }}
       />
       
       {/* Token counter overlay - positioned in bottom-left corner */}

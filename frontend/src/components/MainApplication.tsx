@@ -47,12 +47,10 @@ const MainApplication: React.FC<MainApplicationProps> = ({ onLogout }) => {
   };
 
   return (
-    <div className={`min-h-screen bg-layer-1-light dark:bg-layer-1-dark transition-colors ${isDarkMode ? 'dark' : ''}`}>
+    <div className={`h-full flex flex-col overflow-hidden bg-layer-1-light dark:bg-layer-1-dark transition-colors ${isDarkMode ? 'dark' : ''}`}>
       <TopRibbon onLogout={onLogout} />
-      
-      {/* Content area with top margin to account for fixed ribbon */}
-      <div className="relative overflow-hidden min-h-screen">
-        <div className="h-16"></div> {/* Spacer for fixed ribbon */}
+
+      <div className="relative flex-1 min-h-0 overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={currentPage}
@@ -62,7 +60,7 @@ const MainApplication: React.FC<MainApplicationProps> = ({ onLogout }) => {
             animate="center"
             exit="exit"
             transition={slideTransition}
-            className="absolute inset-0 w-full top-16"
+            className="absolute inset-0 w-full"
           >
             {renderPage()}
           </motion.div>

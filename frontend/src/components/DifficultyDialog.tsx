@@ -2,10 +2,10 @@
  * DifficultyDialog — modal shown when the player starts a new game or resets.
  *
  * When `isReset` is true the copy is flavoured as "change difficulty / new game".
- * When `isReset` is false (first visit) the copy welcomes a new player.
- * The dialog cannot be dismissed without selecting a difficulty.
+ * A reset can be cancelled from the blurred area, the Back button, or Escape.
+ * The first visit cannot be dismissed without selecting a difficulty.
  */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Difficulty } from '../utils/api/types';
 
@@ -49,6 +49,8 @@ const OPTIONS: DifficultyOption[] = [
 
 export interface DifficultyDialogProps {
   onConfirm: (difficulty: Difficulty) => void;
+  /** Closes a reset without starting a new round. Absent on the first visit. */
+  onCancel?: () => void;
   /** True when shown mid-game (reset). False on first visit. */
   isReset?: boolean;
   /** The difficulty currently active, pre-selects that option when resetting. */
@@ -57,8 +59,25 @@ export interface DifficultyDialogProps {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, isReset = false, currentDifficulty }) => {
+const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, onCancel, isReset = false, currentDifficulty }) => {
   const [selected, setSelected] = useState<Difficulty>(currentDifficulty ?? 'normal');
+  const canCancel = isReset && !!onCancel;
+  // The tap that opened the dialog must not also dismiss it.
+  const [interactive, setInteractive] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setInteractive(true), 350);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!canCancel || !onCancel) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onCancel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [canCancel, onCancel]);
 
   const heading = isReset ? 'New Game' : 'Welcome!';
   const subheading = isReset
@@ -71,19 +90,21 @@ const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, isReset 
       {/* Backdrop */}
       <motion.div
         key="difficulty-backdrop"
-        className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 backdrop-blur-sm"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        onPointerDown={canCancel && interactive ? onCancel : undefined}
       >
         {/* Dialog panel */}
         <motion.div
           key="difficulty-panel"
-          className="w-full max-w-md mx-4 bg-layer-2-light dark:bg-layer-2-dark rounded-2xl shadow-2xl p-6 space-y-5"
+          className="w-full max-w-md mx-4 my-4 max-h-[calc(100%-2rem)] overflow-y-auto bg-layer-2-light dark:bg-layer-2-dark rounded-2xl shadow-2xl p-6 space-y-5"
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 20 }}
           transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+          onPointerDown={(event) => event.stopPropagation()}
         >
           {/* Header */}
           <div>
@@ -120,14 +141,25 @@ const DifficultyDialog: React.FC<DifficultyDialogProps> = ({ onConfirm, isReset 
           </div>
 
           {/* Confirm */}
-          <motion.button
-            type="button"
-            onClick={() => onConfirm(selected)}
-            whileTap={{ scale: 0.97 }}
-            className="btn btn-primary w-full py-3 text-base font-semibold"
-          >
-            {confirmLabel}
-          </motion.button>
+          <div className="flex flex-col gap-2">
+            <motion.button
+              type="button"
+              onClick={() => onConfirm(selected)}
+              whileTap={{ scale: 0.97 }}
+              className="btn btn-primary w-full py-3 text-base font-semibold"
+            >
+              {confirmLabel}
+            </motion.button>
+            {canCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                className="btn btn-secondary w-full py-3 text-base font-semibold"
+              >
+                Back
+              </button>
+            )}
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>
