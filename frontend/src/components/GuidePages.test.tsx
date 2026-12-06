@@ -12,6 +12,11 @@ describe('How To Play', () => {
     expect(screen.getByText(/ℹ️ About/)).toBeInTheDocument();
     expect(screen.getByText(/Nightmare/)).toBeInTheDocument();
     expect(screen.getByText(/tap the blurred area or Back/i)).toBeInTheDocument();
+    expect(screen.getByText(/A token is a small piece of text/)).toBeInTheDocument();
+    expect(screen.getByText(/Word association/)).toBeInTheDocument();
+    expect(screen.getByText(/Riddles and puzzles/)).toBeInTheDocument();
+    expect(screen.getByText(/Storytelling/)).toBeInTheDocument();
+    expect(screen.getByText(/Role playing/)).toBeInTheDocument();
   });
 });
 

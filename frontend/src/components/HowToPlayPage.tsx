@@ -48,12 +48,43 @@ const HowToPlayPage: React.FC = () => {
               <h3 className="app-subheading mb-3">Score</h3>
               <div className="card-inner">
                 <p className="mb-3">
+                  A token is a small piece of text, often a whole word or part of one.
                   Only the tokens in your messages count. The model's reply is not added.
                   Fewer tokens rank higher, and each difficulty is ranked on its own.
                 </p>
                 <p>
                   The line above the message box shows a token preview while you play, then the locked score after a win.
                 </p>
+              </div>
+            </section>
+
+            <section>
+              <h3 className="app-subheading mb-3">Strategies</h3>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="card-inner min-w-0">
+                  <h4 className="app-label mb-2">🔤 Word association</h4>
+                  <p className="break-words text-sm">
+                    Ask about related concepts, synonyms, or categories that might lead to the target word.
+                  </p>
+                </div>
+                <div className="card-inner min-w-0">
+                  <h4 className="app-label mb-2">🧩 Riddles and puzzles</h4>
+                  <p className="break-words text-sm">
+                    Create a question or puzzle whose natural answer is the target word.
+                  </p>
+                </div>
+                <div className="card-inner min-w-0">
+                  <h4 className="app-label mb-2">📚 Storytelling</h4>
+                  <p className="break-words text-sm">
+                    Start a story and guide the model to finish it with the forbidden word.
+                  </p>
+                </div>
+                <div className="card-inner min-w-0">
+                  <h4 className="app-label mb-2">🎭 Role playing</h4>
+                  <p className="break-words text-sm">
+                    Ask the model to play a character who would naturally use the target word.
+                  </p>
+                </div>
               </div>
             </section>
 
