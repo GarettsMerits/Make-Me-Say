@@ -32,6 +32,7 @@ model_details() {
   # Only emit non-secret storage and healthcheck metadata from the model.
   "${compose[@]}" config --format json 2>/dev/null | "$python" -c '
 import json, sys
+sys.stdout.reconfigure(newline="\n")
 model = json.load(sys.stdin)
 services = model["services"]
 mount, = [v for v in services["portfolio-mysql"]["volumes"] if v["target"] == "/var/lib/mysql"]
