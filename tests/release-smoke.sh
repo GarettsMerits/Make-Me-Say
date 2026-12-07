@@ -65,7 +65,7 @@ import assert from 'node:assert/strict';
 import pool from './dist/db/connection.js';
 
 try {
-  await assert.rejects(pool.query('SELECT 1'), /does not match certificate's altnames/);
+  await assert.rejects(pool.getConnection(), /does not match certificate's altnames/);
 } finally {
   await pool.end();
 }

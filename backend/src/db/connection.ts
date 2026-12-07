@@ -35,17 +35,6 @@ const pool = mysql.createPool({
   keepAliveInitialDelay: 30000
 });
 
-/**
- * Test database connection on module load
- */
-pool.getConnection()
-  .then(connection => {
-    console.log('✅ MySQL database connected successfully');
-    connection.release();
-  })
-  .catch(err => {
-    console.error('❌ MySQL connection failed:', err.message);
-    console.error('Please ensure MySQL is running and credentials are correct in .env file');
-  });
-
+// Startup owns the database readiness check. Importing the pool should not
+// start an independent connection that races a caller's query or shutdown.
 export default pool;
