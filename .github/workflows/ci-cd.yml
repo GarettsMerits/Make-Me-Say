@@ -90,5 +90,8 @@ jobs:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         persist-credentials: false
+        fetch-depth: 0 # rollback rehearsal builds the last deployed revision
     - name: Build the images and check the isolated hosting stack
       run: bash tests/release-smoke.sh
+    - name: Rehearse restoring the previous release
+      run: bash tests/release-rollback.sh

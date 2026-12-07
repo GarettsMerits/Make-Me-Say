@@ -19,7 +19,7 @@ services:
 
   portfolio-backend:
     build:
-      context: ..
+      context: ${MMS_SMOKE_BUILD_CONTEXT:-..}
       dockerfile: backend/Dockerfile
     environment:
       DB_HOST: portfolio-mysql
@@ -40,7 +40,7 @@ services:
 
   portfolio-web:
     build:
-      context: ..
+      context: ${MMS_SMOKE_BUILD_CONTEXT:-..}
       dockerfile: frontend/Dockerfile
     depends_on:
       portfolio-backend:

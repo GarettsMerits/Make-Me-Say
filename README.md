@@ -185,12 +185,41 @@ does not replace the database's data volume. For standalone development
 against MySQL using `caching_sha2_password`, use a MySQL server certificate
 and configure `DB_TLS_CA_FILE`; do not enable unverified public-key retrieval.
 
-Before upgrading a live project, retain its current Compose files and app
-image IDs, and verify a restorable MySQL backup. Restore the earlier Compose
-configuration and images together if health checks fail. Never remove the
-data volume to roll back. Manage TLS certificate rotation separately, before
-the current certificates expire; changing TLS volumes requires recreating
-both the MySQL and API containers against the newly issued CA.
+Before upgrading a live three-service project from the pre-TLS release, leave
+its original checkout, Compose inputs, and interpolation variables available.
+Take and retain a protected MySQL dump and verify recovery separately. Use the
+same Docker daemon, Compose version, project name, project directory, env file,
+and base Compose file as the running release. `capture` checks that the
+supplied model and MySQL storage match the running services. It pins the
+exact local images and exports them to the receipt directory; allow space
+for an image archive. Run on the Docker host with Python 3 and a deployment
+account that can read the original env file and local MySQL bind directory:
+
+```bash
+bash deploy/portfolio-rollback.sh capture "$project" "$original_dir" "$original_env" "$original_compose" "$receipt"
+```
+
+Keep the receipt in a protected directory on the Docker host. The archive
+allows restore without a registry if image pruning removes the local pins.
+If the upgrade fails, supply the same original inputs and receipt:
+
+```bash
+bash deploy/portfolio-rollback.sh restore "$project" "$original_dir" "$original_env" "$original_compose" "$receipt"
+```
+
+`restore` starts the pinned images in the same project with the same database
+storage. It changes the known legacy `localhost` web probe to `127.0.0.1`;
+other probes are preserved. Verify the public homepage and API readiness
+afterward. This is for the TLS rollout, which requires no database migration.
+It does not undo data changes or remove the candidate's TLS initializer and
+volumes. Do not run `down --volumes` on the live project. Once the rollback
+window closes and no containers use the retained images, use `forget` with
+the same arguments to remove the pins, archive, and receipt. Manage TLS
+certificate rotation separately, before the current certificates expire.
+
+Run `bash tests/release-rollback.sh` with Docker Compose and Git history to
+rehearse a failed TLS upgrade and verify the original images and database
+state are usable afterward.
 
 ---
 
