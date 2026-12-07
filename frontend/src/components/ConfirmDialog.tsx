@@ -28,7 +28,7 @@
  *  - BottomBar: "Skip score submission?" when the player declines the victory prompt.
  *    Reset does not use this dialog; it opens DifficultyDialog directly.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 export interface ConfirmDialogProps {

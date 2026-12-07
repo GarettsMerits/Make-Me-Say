@@ -95,7 +95,7 @@ While you type, the composer shows a local estimate of the draft. After each tur
 
 ### Prerequisites
 
-- Node.js 18 or later
+- Node.js 22, matching the CI and hosted build
 - MySQL 8.0 running locally. `start-test.bat` expects the Windows service name `MySQL80`
 - An OpenRouter API key from [openrouter.ai/keys](https://openrouter.ai/keys)
 
@@ -116,6 +116,7 @@ cp .env.example .env
 | Variable | What to set |
 |---|---|
 | `DB_PASSWORD` | MySQL password for `DB_USER` (default user `root`) |
+| `DB_TLS_CA_FILE` | Path to the trusted MySQL CA in PEM format. Use a DNS name in `DB_HOST` that matches the server certificate. Required on the hosted Compose stack, which provisions it automatically |
 | `OPENROUTER_API_KEY` | Required. Each difficulty uses the roster. A value that is empty or starts with `your_` or `sk-your_` does not count. Startup exits when it is missing |
 | `PASSPHRASE_NAME` | Prefix of the monthly passphrase. Default in code is `Adam` if unset |
 | `LOG_PASSPHRASE` | `true` prints the current passphrase on startup. The default is `false` when the variable is omitted |
@@ -168,6 +169,28 @@ cd frontend && npm start
 ### 6 — Open the app
 
 Go to [http://localhost:3000](http://localhost:3000). The passphrase is not printed unless `LOG_PASSPHRASE=true`. The month name is always English (`en-US`), so the secret does not change with the server's locale.
+
+## Hosted build and rollback
+
+Run `bash tests/release-smoke.sh` with Docker Compose to build and check the
+nginx, API, and MySQL images in a disposable project. It needs no production
+credentials and publishes no ports. It checks anonymous access, verified
+database TLS, and the same data after container recreation.
+
+The hosting Compose command must include `deploy/mysql-tls.compose.yml`
+after the hosting stack file and set `MMS_RELEASE_REPO` to the absolute path
+of this checkout. The override creates project-local TLS volumes, mounts
+only the public CA into the API, and enables MySQL secure transport. It
+does not replace the database's data volume. For standalone development
+against MySQL using `caching_sha2_password`, use a MySQL server certificate
+and configure `DB_TLS_CA_FILE`; do not enable unverified public-key retrieval.
+
+Before upgrading a live project, retain its current Compose files and app
+image IDs, and verify a restorable MySQL backup. Restore the earlier Compose
+configuration and images together if health checks fail. Never remove the
+data volume to roll back. Manage TLS certificate rotation separately, before
+the current certificates expire; changing TLS volumes requires recreating
+both the MySQL and API containers against the newly issued CA.
 
 ---
 

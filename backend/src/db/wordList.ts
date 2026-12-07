@@ -21,7 +21,7 @@ export function wordsFromCsv(csv: string): string[] {
 }
 
 interface Sql {
-  execute(sql: string, params?: unknown[]): Promise<[unknown, unknown]>;
+  execute(sql: string, params?: string[]): Promise<[unknown, unknown]>;
 }
 
 /**

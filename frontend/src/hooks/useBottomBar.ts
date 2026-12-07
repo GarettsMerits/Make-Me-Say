@@ -172,7 +172,7 @@ export function useBottomBar({ onSubmit, onReset, rejectedDraft }: UseBottomBarP
           .catch(() => {});
       },
     });
-  }, []);
+  }, [setVictoryState]);
 
   /** Triggered by DeclinedPanel's Reset button — opens the difficulty/new-game dialog. */
   const requestResetConfirm = useCallback(() => {

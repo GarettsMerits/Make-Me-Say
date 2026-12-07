@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Leaderboard page  Edisplays top scores and aggregate statistics fetched
  * from the backend API, with per-difficulty filtering.
  */
