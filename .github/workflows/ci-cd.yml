@@ -1,10 +1,13 @@
-name: CI/CD Pipeline
+name: Make-Me-Say validation
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [master, host-make-me-say, develop]
   pull_request:
-    branches: [ main ]
+    branches: [master, host-make-me-say]
+
+permissions:
+  contents: read
 
 jobs:
   test-frontend:
@@ -14,12 +17,14 @@ jobs:
         working-directory: ./frontend
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
     
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
-        node-version: '18'
+        node-version: '22'
         cache: 'npm'
         cache-dependency-path: frontend/package-lock.json
     
@@ -27,7 +32,7 @@ jobs:
       run: npm ci
     
     - name: Run tests
-      run: npm test -- --coverage --watchAll=false
+      run: npm test -- --coverage --watchAll=false --runInBand
     
     - name: Build frontend
       run: npm run build
@@ -39,12 +44,14 @@ jobs:
         working-directory: ./backend
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
     
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
       with:
-        node-version: '18'
+        node-version: '22'
         cache: 'npm'
         cache-dependency-path: backend/package-lock.json
     
@@ -57,13 +64,15 @@ jobs:
     - name: Run tests
       run: npm test
     
-    - name: Run linting
-      run: npm run lint || echo "Linting not configured yet"
-
   security-scan:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      with:
+        node-version: '22'
     
     - name: Run security audit - Frontend
       working-directory: ./frontend
@@ -75,26 +84,14 @@ jobs:
       working-directory: ./backend
       run: npm audit --audit-level=moderate
 
-  deploy-staging:
-    needs: [test-frontend, test-backend, security-scan]
+  hosted-smoke:
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop'
-    
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Deploy to staging
-      run: echo "Deploy to staging environment"
-      # TODO: Add actual deployment steps
-
-  deploy-production:
-    needs: [test-frontend, test-backend, security-scan]
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
-    
-    steps:
-    - uses: actions/checkout@v4
-    
-    - name: Deploy to production
-      run: echo "Deploy to production environment"
-      # TODO: Add actual deployment steps
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        fetch-depth: 0 # rollback rehearsal builds the last deployed revision
+    - name: Build the images and check the isolated hosting stack
+      run: bash tests/release-smoke.sh
+    - name: Rehearse restoring the previous release
+      run: bash tests/release-rollback.sh

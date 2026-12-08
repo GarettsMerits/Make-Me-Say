@@ -7,7 +7,7 @@ import { LeaderboardRank } from '../domain/LeaderboardRank.js';
 import type { Difficulty } from '../types.js';
 
 export interface SqlExecutor {
-  execute(sql: string, params?: readonly unknown[]): Promise<[unknown, unknown]>;
+  execute(sql: string, params?: (string | number)[]): Promise<[unknown, unknown]>;
 }
 
 export interface BoardEntry {

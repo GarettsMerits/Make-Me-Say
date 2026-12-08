@@ -1,0 +1,7 @@
+.git
+**/node_modules
+**/.env
+**/.env.*
+**/coverage
+backend/dist
+frontend/build

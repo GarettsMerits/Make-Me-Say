@@ -95,7 +95,7 @@ While you type, the composer shows a local estimate of the draft. After each tur
 
 ### Prerequisites
 
-- Node.js 18 or later
+- Node.js 22, matching the CI and hosted build
 - MySQL 8.0 running locally. `start-test.bat` expects the Windows service name `MySQL80`
 - An OpenRouter API key from [openrouter.ai/keys](https://openrouter.ai/keys)
 
@@ -116,6 +116,7 @@ cp .env.example .env
 | Variable | What to set |
 |---|---|
 | `DB_PASSWORD` | MySQL password for `DB_USER` (default user `root`) |
+| `DB_TLS_CA_FILE` | Path to the trusted MySQL CA in PEM format. Use a DNS name in `DB_HOST` that matches the server certificate. Required on the hosted Compose stack, which provisions it automatically |
 | `OPENROUTER_API_KEY` | Required. Each difficulty uses the roster. A value that is empty or starts with `your_` or `sk-your_` does not count. Startup exits when it is missing |
 | `PASSPHRASE_NAME` | Prefix of the monthly passphrase. Default in code is `Adam` if unset |
 | `LOG_PASSPHRASE` | `true` prints the current passphrase on startup. The default is `false` when the variable is omitted |
@@ -168,6 +169,57 @@ cd frontend && npm start
 ### 6 — Open the app
 
 Go to [http://localhost:3000](http://localhost:3000). The passphrase is not printed unless `LOG_PASSPHRASE=true`. The month name is always English (`en-US`), so the secret does not change with the server's locale.
+
+## Hosted build and rollback
+
+Run `bash tests/release-smoke.sh` with Docker Compose to build and check the
+nginx, API, and MySQL images in a disposable project. It needs no production
+credentials and publishes no ports. It checks anonymous access, verified
+database TLS, and the same data after container recreation.
+
+The hosting Compose command must include `deploy/mysql-tls.compose.yml`
+after the hosting stack file and set `MMS_RELEASE_REPO` to the absolute path
+of this checkout. The override creates project-local TLS volumes, mounts
+only the public CA into the API, and enables MySQL secure transport. It
+does not replace the database's data volume. For standalone development
+against MySQL using `caching_sha2_password`, use a MySQL server certificate
+and configure `DB_TLS_CA_FILE`; do not enable unverified public-key retrieval.
+
+Before upgrading a live three-service project from the pre-TLS release, leave
+its original checkout, Compose inputs, and interpolation variables available.
+Take and retain a protected MySQL dump and verify recovery separately. Use the
+same Docker daemon, Compose version, project name, project directory, env file,
+and base Compose file as the running release. `capture` checks that the
+supplied model and MySQL storage match the running services. It pins the
+exact local images and exports them to the receipt directory; allow space
+for an image archive. Run on the Docker host with Python 3 and a deployment
+account that can read the original env file and local MySQL bind directory:
+
+```bash
+bash deploy/portfolio-rollback.sh capture "$project" "$original_dir" "$original_env" "$original_compose" "$receipt"
+```
+
+Keep the receipt in a protected directory on the Docker host. The archive
+allows restore without a registry if image pruning removes the local pins.
+If the upgrade fails, supply the same original inputs and receipt:
+
+```bash
+bash deploy/portfolio-rollback.sh restore "$project" "$original_dir" "$original_env" "$original_compose" "$receipt"
+```
+
+`restore` starts the pinned images in the same project with the same database
+storage. It changes the known legacy `localhost` web probe to `127.0.0.1`;
+other probes are preserved. Verify the public homepage and API readiness
+afterward. This is for the TLS rollout, which requires no database migration.
+It does not undo data changes or remove the candidate's TLS initializer and
+volumes. Do not run `down --volumes` on the live project. Once the rollback
+window closes and no containers use the retained images, use `forget` with
+the same arguments to remove the pins, archive, and receipt. Manage TLS
+certificate rotation separately, before the current certificates expire.
+
+Run `bash tests/release-rollback.sh` with Docker Compose and Git history to
+rehearse a failed TLS upgrade and verify the original images and database
+state are usable afterward.
 
 ---
 

@@ -1,0 +1,59 @@
+services:
+  portfolio-mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: make_me_say
+      MYSQL_USER: smoke
+      MYSQL_PASSWORD: smoke-app-only
+      MYSQL_ROOT_PASSWORD: smoke-root-only
+    volumes:
+      - smoke-mysql:/var/lib/mysql
+    networks:
+      default:
+        aliases: [portfolio-mysql-wrong-name]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  portfolio-backend:
+    build:
+      context: ${MMS_SMOKE_BUILD_CONTEXT:-..}
+      dockerfile: backend/Dockerfile
+    environment:
+      DB_HOST: portfolio-mysql
+      DB_NAME: make_me_say
+      DB_USER: smoke
+      DB_PASSWORD: smoke-app-only
+      OPENROUTER_API_KEY: smoke-inert-fixture
+      PASSPHRASE_NAME: smoke-only
+      WORDS_DIR: /app/words
+    depends_on:
+      portfolio-mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/health"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  portfolio-web:
+    build:
+      context: ${MMS_SMOKE_BUILD_CONTEXT:-..}
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      portfolio-backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  smoke-mysql:

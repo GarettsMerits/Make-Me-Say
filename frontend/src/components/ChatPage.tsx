@@ -29,7 +29,6 @@ import DifficultyDialog from './DifficultyDialog';
 const ChatPage: React.FC = () => {
   const {
     messages,
-    sessionTokens,
     targetWord,
     difficulty,
     showDifficultyDialog,

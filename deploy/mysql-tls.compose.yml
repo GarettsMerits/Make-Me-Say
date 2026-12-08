@@ -1,0 +1,35 @@
+# Use with a hosting Compose file that defines portfolio-mysql and portfolio-backend.
+services:
+  portfolio-mysql-tls:
+    image: mysql:8.0
+    network_mode: none
+    entrypoint: ["/bin/bash", "/usr/local/bin/provision-mysql-tls.sh"]
+    volumes:
+      - type: bind
+        source: ${MMS_RELEASE_REPO:?Set MMS_RELEASE_REPO to the app checkout}/deploy/provision-mysql-tls.sh
+        target: /usr/local/bin/provision-mysql-tls.sh
+        read_only: true
+        bind:
+          create_host_path: false
+      - portfolio-mysql-tls:/tls-server
+      - portfolio-mysql-ca:/tls-client
+  portfolio-mysql:
+    command:
+      - --require-secure-transport=ON
+      - --ssl-ca=/tls/current/ca.pem
+      - --ssl-cert=/tls/current/server.pem
+      - --ssl-key=/tls/current/server.key
+    depends_on:
+      portfolio-mysql-tls:
+        condition: service_completed_successfully
+    volumes:
+      - portfolio-mysql-tls:/tls:ro
+  portfolio-backend:
+    environment:
+      DB_TLS_CA_FILE: /mysql-ca/ca.pem
+    volumes:
+      - portfolio-mysql-ca:/mysql-ca:ro
+
+volumes:
+  portfolio-mysql-tls:
+  portfolio-mysql-ca:
