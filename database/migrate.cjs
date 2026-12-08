@@ -7,13 +7,8 @@ const mysql = require(path.join(__dirname, '../backend/node_modules/mysql2/promi
 
 dotenv.config({ path: path.join(__dirname, '../backend/.env') });
 
-const config = {
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '3306', 10),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'dont_make_me_say',
-};
+const { mysqlEnvConfig } = require('./mysqlEnv.cjs');
+const config = mysqlEnvConfig();
 
 async function columnExists(conn, table, column) {
   const [rows] = await conn.execute(

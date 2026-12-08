@@ -15,6 +15,7 @@ import { fileURLToPath } from 'url';
 import mysql from 'mysql2/promise';
 import { playerLine } from '../src/sim/wordLines.js';
 import { resetSimulatedPlay } from '../src/sim/simulatedModel.js';
+import { mysqlEnvConfig } from '../src/db/mysqlEnv.js';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(scriptDir, '../.env') });
@@ -30,12 +31,10 @@ if (!/^dmms_sim_\d+$/.test(scratch) || scratch === configuredName) {
 process.env.DB_NAME = scratch;
 process.env.SIMULATE_MODEL = 'true';
 
-const db = {
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '3306', 10),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-};
+const db = (() => {
+  const { database: _database, ...admin } = mysqlEnvConfig();
+  return admin;
+})();
 
 interface Deal {
   id: number;
